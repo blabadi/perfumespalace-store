@@ -11,7 +11,7 @@
           "eq": "French Avenue"
         }
       },
-      "items": 35,
+      "items": 34,
       "ids": [
         "3564",
         "3562",
@@ -34,7 +34,6 @@
         "3042",
         "3037",
         "3030",
-        "3009",
         "2962",
         "2961",
         "2960",
@@ -50,7 +49,7 @@
         "900003"
       ],
       "metadata": {
-        "description": "French Avenue — 35 منتج",
+        "description": "French Avenue — 34 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=French+Avenue",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/08/parfum-nabatieh-french-avenue.jpg"
       }
@@ -333,27 +332,6 @@
       }
     },
     {
-      "name": "Xerjoff",
-      "retailer_id": "set_xerjoff",
-      "filter": {
-        "brand": {
-          "eq": "Xerjoff"
-        }
-      },
-      "items": 4,
-      "ids": [
-        "2806",
-        "2801",
-        "2065",
-        "2064"
-      ],
-      "metadata": {
-        "description": "Xerjoff — 4 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Xerjoff",
-        "cover_image_url": "https://www.perfumespalace.store/images/jpg/2025/03/8054320903062-2_jpg_grande.jpg"
-      }
-    },
-    {
       "name": "Assaf",
       "retailer_id": "set_assaf",
       "filter": {
@@ -411,6 +389,26 @@
         "description": "Rasasi — 3 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Rasasi",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3476-hawas-alt.jpg"
+      }
+    },
+    {
+      "name": "Xerjoff",
+      "retailer_id": "set_xerjoff",
+      "filter": {
+        "brand": {
+          "eq": "Xerjoff"
+        }
+      },
+      "items": 3,
+      "ids": [
+        "2801",
+        "2065",
+        "2064"
+      ],
+      "metadata": {
+        "description": "Xerjoff — 3 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Xerjoff",
+        "cover_image_url": "https://www.perfumespalace.store/images/jpg/2025/03/opera1.jpg"
       }
     },
     {
