@@ -1542,6 +1542,14 @@
     $('#updated').textContent = new Date(meta.updated || Date.now())
       .toLocaleDateString(locale(), { month: 'long', day: 'numeric', year: 'numeric' });
 
+    // زر واتساب في الشريط العلوي: الرقم يُقرأ من بيانات الكتالوج حتى لا يتكرر في مكانين.
+    const waDigits = String(meta.whatsapp || '').replace(/\D/g, '');
+    const waBtn = $('#wa-chat');
+    if (waBtn && waDigits) {
+      waBtn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent('مرحباً، لدي استفسار عن منتجات قصر العطور')}`;
+      waBtn.hidden = false;
+    }
+
     buildFacets();
     readState();
     state.min = Math.max(bounds.min, Math.min(state.min, bounds.max));

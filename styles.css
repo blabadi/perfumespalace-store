@@ -138,6 +138,22 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .mobile-only { display: none; }
 
+/* زر واتساب في الشريط العلوي: وصول مباشر للمحادثة مع المتجر. */
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px;
+  background: color-mix(in srgb, #25d366 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, #25d366 45%, var(--line));
+  border-radius: 10px; color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600;
+  white-space: nowrap; transition: background .18s, border-color .18s, transform .18s;
+}
+.wa-btn:hover { background: color-mix(in srgb, #25d366 26%, var(--surface)); border-color: #25d366; transform: translateY(-1px); }
+.wa-btn svg { width: 18px; height: 18px; fill: #1eb257; flex: none; }
+[data-theme="dark"] .wa-btn svg { fill: #3ddc7c; }
+@media (max-width: 620px) {
+  .wa-btn { width: 38px; padding: 0; justify-content: center; }
+  .wa-btn span { display: none; }
+}
+
 /* ============ hero ============ */
 /* واجهة متحركة: تدرّجات مندفعة، شعاع ضوء، شريط صور للمنتجات، وكلمة دوّارة من جملة المتجر. */
 .hero {
