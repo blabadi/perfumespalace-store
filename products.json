@@ -5083,6 +5083,32 @@
         "3028",
         "3161"
       ]
+    },
+    {
+      "id": 900020,
+      "name": "مجموعة الاناقة و الجاذبية",
+      "brand": "حزمة",
+      "price": 450.0,
+      "compare_at_price": null,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-08",
+      "images": [
+        "images/2026/08/parfum-grow-french-avenue.jpg",
+        "images/2026/11/2677-royal-blend-alt.jpg",
+        "images/2026/11/3244-muhareb-alt.jpg",
+        "images/2026/11/3128-9pm-elixir-afnan-9-alt.jpg"
+      ],
+      "description": "حزمة تضم 4 منتجات أصلية بسعر واحد",
+      "attributes": {},
+      "visible": true,
+      "bundle": [
+        "3562",
+        "2677",
+        "3244",
+        "3128"
+      ]
     }
   ]
 }
