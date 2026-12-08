@@ -5089,7 +5089,7 @@
       "name": "مجموعة الاناقة و الجاذبية",
       "brand": "حزمة",
       "price": 450.0,
-      "compare_at_price": null,
+      "compare_at_price": 530.0,
       "rating": 0.0,
       "reviews": 0,
       "stock": null,
@@ -5102,7 +5102,6 @@
       ],
       "description": "حزمة تضم 4 منتجات أصلية بسعر واحد",
       "attributes": {},
-      "visible": true,
       "bundle": [
         "3562",
         "2677",
