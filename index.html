@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026-12-02.1">
+<meta name="app-version" content="2026-12-06.8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قصر العطور — الكتالوج</title>
 <meta name="description" content="كتالوج عطور قابل للتصفية حسب العلامة التجارية والسعر والتصنيف، مع بحث في الأسماء والماركات.">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="logo.svg">
 <meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 
@@ -38,10 +38,16 @@
     <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       <input id="search" type="search" placeholder="ابحث في المنتجات والعلامات التجارية…" autocomplete="off" aria-label="ابحث في المنتجات">
+      <button id="search-clear" class="search-clear" type="button" aria-label="مسح البحث" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <kbd>/</kbd>
     </div>
 
     <div class="topbar-actions">
+      <button id="search-toggle" class="icon-btn search-toggle-btn" type="button" aria-label="إظهار البحث" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
       <a id="wa-chat" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer" title="تواصل معنا عبر واتساب" aria-label="تواصل معنا عبر واتساب" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.13 11.9c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.16c-.24.68-1.42 1.3-1.96 1.35-.54.05-1.05.24-3.53-.74-2.98-1.17-4.86-4.22-5.01-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.32.38-.45.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
         <span>واتساب</span>
@@ -54,8 +60,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 3h2.6l2.5 11.2a1.8 1.8 0 0 0 1.8 1.4h7.6a1.8 1.8 0 0 0 1.8-1.4L20.8 7H6.2"/></svg>
         <span id="cart-count" class="cart-count">0</span>
       </button>
-      <button id="filters-toggle" class="icon-btn mobile-only" aria-label="إظهار عوامل التصفية">
+      <button id="filters-toggle" class="icon-btn mobile-only filter-toggle-btn" aria-label="إظهار عوامل التصفية">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span id="filters-badge" class="cart-count is-empty">0</span>
       </button>
     </div>
   </div>
@@ -101,16 +108,22 @@
     </div>
   </div>
 
-  <div class="hero-marquee" aria-hidden="true">
+  <div class="hero-marquee" aria-label="أبرز العلامات التجارية">
     <div class="marquee-track" id="marquee-track"></div>
   </div>
 </section>
 
+<div id="filters-backdrop" class="filters-backdrop" hidden></div>
 <main class="layout">
   <aside id="filters" class="filters" aria-label="عوامل تصفية المنتجات">
     <div class="filters-head">
       <h2>عوامل التصفية</h2>
-      <button id="clear-all" class="link-btn" type="button">مسح الكل</button>
+      <div class="filters-head-actions">
+        <button id="clear-all" class="link-btn" type="button">مسح الكل</button>
+        <button id="filters-close" class="icon-btn mobile-only filters-close-btn" type="button" aria-label="إغلاق عوامل التصفية">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
     <div id="facet-groups"></div>
   </aside>
@@ -138,6 +151,8 @@
           </label>
         </div>
       </div>
+
+      <div id="quick-pills" class="quick-pills" role="group" aria-label="تصفية سريعة"></div>
 
       <div class="chips-row">
         <div id="active-chips" class="chips"></div>
@@ -170,6 +185,12 @@
     </span>
   </a>
   <p>قصر العطور — كتالوج العطور الأصلية، بأسعار المتجر نفسه.</p>
+  <nav class="footer-links" aria-label="روابط سريعة">
+    <button type="button" data-footer-action="bundles">الحزم والعروض</button>
+    <button type="button" data-footer-action="sale">منتجات عليها تخفيضات</button>
+    <a id="footer-wa" href="#" target="_blank" rel="noopener noreferrer" hidden>تواصل عبر واتساب</a>
+    <button type="button" data-footer-action="top">العودة إلى الأعلى ↑</button>
+  </nav>
   </div>
 </footer>
 
@@ -203,7 +224,10 @@
         <div class="total"><dt>الإجمالي</dt><dd id="cart-total"></dd></div>
       </dl>
       <p id="cart-note" class="cart-note"></p>
-      <a id="cart-checkout" class="btn wide" href="#" target="_blank" rel="noopener noreferrer">إتمام الطلب عبر واتساب</a>
+      <a id="cart-checkout" class="btn wide wa-checkout" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.13 11.9c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.16c-.24.68-1.42 1.3-1.96 1.35-.54.05-1.05.24-3.53-.74-2.98-1.17-4.86-4.22-5.01-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.32.38-.45.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
+        <span>إتمام الطلب عبر واتساب</span>
+      </a>
       <button id="cart-clear" class="link-btn" type="button">مسح السلة</button>
     </footer>
   </aside>
@@ -211,6 +235,10 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="app.js?v=32"></script>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="العودة إلى الأعلى" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="app.js?v=37"></script>
 </body>
 </html>

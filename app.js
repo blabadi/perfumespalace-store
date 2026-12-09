@@ -59,7 +59,7 @@
     if (n === 1) inner = blurCell(imgs[0]);
     else if (n === 2) inner = imgs.map((s) => cell(s)).join('');
     else if (n === 3) inner = blurCell(imgs[0], 'big') + imgs.slice(1).map((s) => cell(s)).join('');
-    else if (n === 5) inner = imgs.slice(0, 3).map((s) => cell(s)).join('')
+    else if (n === 5) inner = `<div class="col1">${imgs.slice(0, 3).map((s) => cell(s)).join('')}</div>`
       + `<div class="col2">${imgs.slice(3, 5).map((s) => cell(s)).join('')}</div>`;
     else inner = imgs.map((s) => cell(s)).join('');
     return `<div class="collage c${Math.min(Math.max(n, 2), 6)}">${inner}</div>`;
@@ -115,6 +115,8 @@
     min: 0,
     max: 0,
     sale: false,
+    bundlesOnly: false,
+    newOnly: false,
     inStock: false,
     minRating: 0,
     sort: 'newest',
@@ -227,6 +229,8 @@
     const priced = typeof p.price === 'number';
     if (skip !== 'price' && priced && (p.price < state.min || p.price > state.max)) return false;
     if (skip !== 'sale' && state.sale && !isSale(p)) return false;
+    if (skip !== 'bundles' && state.bundlesOnly && !isBundle(p)) return false;
+    if (skip !== 'new' && state.newOnly && !isNew(p)) return false;
     if (skip !== 'stock' && state.inStock && soldOut(p)) return false;
     if (skip !== 'rating' && state.minRating && p.rating < state.minRating) return false;
     if (state.q && !textMatch(p)) return false;
@@ -318,9 +322,11 @@
       if (!HIDDEN_FACETS.has(title)) groups.push(facetShell(title, key, bodyHtml, collapsed));
     };
 
-    // العلامات الأكثر منتجاتٍ أولاً ثم أبجدياً.
-    const brandValues = [...FACETS.brand.keys()].sort((a, b) =>
-      (FACETS.brand.get(b) - FACETS.brand.get(a)) || String(a).localeCompare(String(b), locale()));
+    // العلامات الأكثر منتجاتٍ أولاً ثم أبجدياً (باستثناء «حزمة» و«غير محدد» لأن للحزم زراً مستقلاً).
+    const brandValues = [...FACETS.brand.keys()]
+      .filter((b) => b !== 'حزمة' && b !== 'غير محدد')
+      .sort((a, b) =>
+        (FACETS.brand.get(b) - FACETS.brand.get(a)) || String(a).localeCompare(String(b), locale()));
     addFacet('العلامة التجارية', 'brand',
       valueRows('brand', brandValues, state.brands, 'بحث في العلامات التجارية'));
 
@@ -338,8 +344,8 @@
           <input id="price-max" type="range" min="${bounds.min}" max="${bounds.max}" step="5" value="${state.max}" aria-label="أعلى سعر">
         </div>
         <div class="price-inputs">
-          <input id="price-min-field" type="number" min="${bounds.min}" max="${bounds.max}" step="1" value="${state.min}" aria-label="أقل سعر">
-          <input id="price-max-field" type="number" min="${bounds.min}" max="${bounds.max}" step="1" value="${state.max}" aria-label="أعلى سعر">
+          <label class="price-field"><span>من</span><input id="price-min-field" type="number" min="${bounds.min}" max="${bounds.max}" step="1" value="${state.min}" aria-label="أقل سعر"></label>
+          <label class="price-field"><span>إلى</span><input id="price-max-field" type="number" min="${bounds.min}" max="${bounds.max}" step="1" value="${state.max}" aria-label="أعلى سعر"></label>
         </div>
       </div>`;
     addFacet('السعر', 'price', priceBody);
@@ -432,6 +438,8 @@
       chips.push({ group: 'price', value: '', text: `${money(state.min)} – ${money(state.max)}` });
     }
     if (state.sale) chips.push({ group: 'sale', value: '', text: 'عليها تخفيضات' });
+    if (state.bundlesOnly) chips.push({ group: 'bundles', value: '', text: 'الحزم' });
+    if (state.newOnly) chips.push({ group: 'new', value: '', text: 'جديد' });
     if (state.inStock) chips.push({ group: 'stock', value: '', text: 'متوفر' });
     if (state.minRating) chips.push({ group: 'rating', value: String(state.minRating), text: `${state.minRating.toFixed(1)} وأعلى ★` });
     if (state.q) chips.push({ group: 'q', value: '', text: `«${state.q}»` });
@@ -446,6 +454,37 @@
     // الرقائق مثبَّتة في الشريط؛ يظهر زر «مسح الكل» معها فقط.
     $('.chips-row').hidden = chips.length === 0;
     $('#chips-clear').hidden = chips.length === 0;
+    const fBadge = $('#filters-badge');
+    if (fBadge) {
+      fBadge.textContent = String(chips.length);
+      fBadge.classList.toggle('is-empty', chips.length === 0);
+    }
+  }
+
+  function renderQuickPills() {
+    const host = $('#quick-pills');
+    if (!host) return;
+    const allCount = DATA.products.length;
+    const bundleCount = DATA.products.filter(isBundle).length;
+    const newCount = DATA.products.filter(isNew).length;
+    const cats = FACETS.attrs && FACETS.attrs['التصنيف'] ? [...FACETS.attrs['التصنيف'].entries()] : [];
+    const selectedCats = state.attrs['التصنيف'] || new Set();
+    const isAllActive = !state.bundlesOnly && !state.newOnly && !selectedCats.size;
+
+    const pills = [
+      `<button type="button" class="quick-pill${isAllActive ? ' is-active' : ''}" data-qp="all">الكل <span class="qp-n">${allCount}</span></button>`,
+    ];
+    if (bundleCount) {
+      pills.push(`<button type="button" class="quick-pill${state.bundlesOnly ? ' is-active' : ''}" data-qp="bundles">الحزم <span class="qp-n">${bundleCount}</span></button>`);
+    }
+    if (newCount) {
+      pills.push(`<button type="button" class="quick-pill${state.newOnly ? ' is-active' : ''}" data-qp="new">جديد <span class="qp-n">${newCount}</span></button>`);
+    }
+    for (const [val, n] of cats) {
+      const on = selectedCats.has(val);
+      pills.push(`<button type="button" class="quick-pill${on ? ' is-active' : ''}" data-qp="cat" data-qp-val="${esc(val)}">${esc(val)} <span class="qp-n">${n}</span></button>`);
+    }
+    host.innerHTML = pills.join('');
   }
 
   /* ---------- بطاقات المنتجات ---------- */
@@ -459,27 +498,35 @@
     const specs = Object.keys(p.attributes || {}).slice(0, 3)
       .map((k) => `<li>${esc(label(k))}: ${esc(attrDisplay(p, k))}</li>`).join('');
     const badges = [];
-    if (isBundle(p)) badges.push(`<span class="badge bundle">حزمة من ${bundleMembers(p).length}</span>`);
-    if (isSale(p)) badges.push(`<span class="badge sale">خصم ${discount(p)}%</span>`);
-    if (isNew(p)) badges.push('<span class="badge new">جديد</span>');
+    const badgesEnd = [];
+    const disc = discount(p);
+    if (isSale(p)) badges.push(`<span class="badge sale">خصم ${disc}%</span>`);
     if (soldOut(p)) badges.push('<span class="badge sold">نفدت الكمية</span>');
     else if (lowStock(p)) badges.push(`<span class="badge low">بقي ${p.stock} فقط</span>`);
+    if (isBundle(p)) badgesEnd.push(`<span class="badge bundle">حزمة ×${bundleMembers(p).length}</span>`);
 
-    return `<article class="card${isBundle(p) ? ' bundle' : ''}${isSale(p) ? ' onsale' : ''}" data-id="${p.id}">
+    const hotSale = isSale(p) && disc >= 25;
+
+    return `<article class="card${isBundle(p) ? ' bundle' : ''}${isSale(p) ? ' onsale' : ''}${hotSale ? ' hot-sale' : ''}" data-id="${p.id}">
       <div class="card-media">
         <button class="media-open" type="button" data-quick="${p.id}"
                 aria-label="عرض تفاصيل «${esc(p.name)}»">
           ${isBundle(p) ? collageHtml(p) : (p.images && p.images.length > 1 ? rotThumb(p) : imgTag(p))}
           <span class="quick" aria-hidden="true">عرض تفاصيل المنتج</span>
         </button>
-        <div class="badges">${badges.join('')}</div>
+        ${badges.length ? `<div class="badges">${badges.join('')}</div>` : ''}
+        ${badgesEnd.length ? `<div class="badges-end">${badgesEnd.join('')}</div>` : ''}
+        ${!isBundle(p) && p.images && p.images.length > 1 ? `<span class="photo-count" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>${p.images.length}</span>` : ''}
       </div>
       <div class="card-body">
-        <p class="brand">${esc(p.brand)}</p>
+        <div class="card-meta">
+          <p class="brand">${esc(p.brand)}</p>
+          ${isNew(p) ? '<span class="new-pill">جديد</span>' : ''}
+        </div>
         <h3 class="title">${esc(p.name)}</h3>
         ${hasRatings ? `<div class="stars"><span class="glyph">${stars(p.rating)}</span> ${p.rating.toFixed(1)} · ${p.reviews} تقييم</div>` : ''}
         <ul class="specs">${specs}</ul>
-        <p class="desc">${esc(p.description)}</p>
+        <p class="desc">${esc(String(p.description || '').replace(/\s+:/g, ':'))}</p>
         <div class="card-foot">
           <div class="price">
             <span class="now${p.price == null ? ' on-request' : ''}">${priceText(p)}</span>
@@ -511,6 +558,7 @@
 
     const saleCount = list.filter(isSale).length;
     $('#count').innerHTML = `<b>${list.length}</b> منتج${saleCount ? ` · منها <b>${saleCount}</b> بتخفيضات` : ''}`;
+    renderQuickPills();
     renderChips();
     persistState();
     syncAddButtons();
@@ -598,13 +646,21 @@
     const rows = Object.keys(p.attributes || {})
       .map((k) => `<tr><th>${esc(label(k))}</th><td>${esc(attrDisplay(p, k))}</td></tr>`).join('');
     const meta = DATA.meta || {};
-    const links = [];
-    if (meta.whatsapp) links.push(`<a class="text-link" href="https://wa.me/${esc(String(meta.whatsapp).replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
-    links.push(`<button type="button" class="text-link" data-share-url>نسخ رابط المنتج</button>`);
+    const waDigits = meta.whatsapp ? String(meta.whatsapp).replace(/\D/g, '') : '';
+    const subActions = [];
+    if (waDigits) subActions.push(`<a class="modal-sub-btn wa" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(`مرحباً، أستفسر عن: ${p.name}`)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
+    subActions.push(`<button type="button" class="modal-sub-btn" data-share-url>نسخ رابط المنتج</button>`);
+    const descClean = String(p.description || '').replace(/\s+:/g, ':');
 
     $('#modal-body').innerHTML = `<div class="modal-grid">
       <div class="gallery">
-        <div class="main">${imgTag(p)}</div>
+        <div class="main">
+          ${imgTag(p)}
+          ${images.length > 1 ? `
+            <button type="button" class="gallery-nav prev" data-gallery-nav="-1" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button type="button" class="gallery-nav next" data-gallery-nav="1" aria-label="الصورة التالية"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <span class="gallery-counter" id="gallery-counter">1 / ${images.length}</span>` : ''}
+        </div>
         ${images.length > 1 ? `<div class="thumbs">${images.map((src, i) =>
           `<button type="button" data-thumb="${i}" class="${i === 0 ? 'is-active' : ''}" aria-label="صورة ${i + 1}">
             <img src="${esc(src)}" alt="" loading="lazy" data-fallback="${esc(placeholder(p))}"
@@ -614,7 +670,7 @@
         <p class="brand">${esc(p.brand)} · <span class="sku">${esc(p.sku)}</span></p>
         <h2 id="modal-title">${esc(p.name)}</h2>
         ${hasRatings ? `<div class="stars"><span class="glyph">${stars(p.rating)}</span> ${p.rating.toFixed(1)} من ${p.reviews} تقييماً</div>` : ''}
-        <p class="desc">${esc(p.description)}</p>
+        <p class="desc">${esc(descClean)}</p>
         <div class="price">
           <span class="now${p.price == null ? ' on-request' : ''}">${priceText(p)}</span>
           ${isSale(p) ? `<span class="was">${money(p.compare_at_price)}</span>
@@ -623,10 +679,12 @@
         <p class="stock-line ${soldOut(p) ? 'out' : ''}"><span class="dot"></span>${
           soldOut(p) ? 'نفدت الكمية' : (p.stock == null ? 'متوفر' : `متوفر (${p.stock})`)}</p>
         <table class="spec-table"><tbody>${rows}</tbody></table>
-        <button class="btn" type="button" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
-          ${soldOut(p) ? 'نفدت الكمية' : 'أضف إلى السلة'}</button>
-        ${links.length ? `<p class="modal-links">${links.join(' · ')}</p>` : ''}
         <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="modal-actions">
+          <button class="btn wide" type="button" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
+            ${soldOut(p) ? 'نفدت الكمية' : 'أضف إلى السلة'}</button>
+          <div class="modal-sub-actions">${subActions.join('')}</div>
+        </div>
       </div>
     </div>`;
 
@@ -643,13 +701,22 @@
     }
     document.title = `${p.name} — ${storeName()}`;
 
+    const selectGalleryIdx = (idx) => {
+      const i = (idx + images.length) % images.length;
+      const main = $('#modal .gallery .main img');
+      main.src = images[i];
+      main.onerror = () => { main.src = placeholder(p); };
+      $$('#modal .thumbs button').forEach((b, k) => b.classList.toggle('is-active', k === i));
+      const ctr = $('#gallery-counter');
+      if (ctr) ctr.textContent = `${i + 1} / ${images.length}`;
+    };
     $$('#modal .thumbs button').forEach((btn) => {
+      btn.addEventListener('click', () => selectGalleryIdx(Number(btn.dataset.thumb)));
+    });
+    $$('#modal [data-gallery-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const src = images[Number(btn.dataset.thumb)];
-        const main = $('#modal .gallery .main img');
-        main.src = src;
-        main.onerror = () => { main.src = placeholder(p); };
-        $$('#modal .thumbs button').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const cur = $$('#modal .thumbs button').findIndex((b) => b.classList.contains('is-active'));
+        selectGalleryIdx((cur < 0 ? 0 : cur) + Number(btn.dataset.galleryNav));
       });
     });
   }
@@ -658,13 +725,15 @@
     const members = bundleMembers(p);
     const sum = members.reduce((a, m) => a + (m.price ?? 0), 0);
     const rows = members.map((m) => `
-      <div class="bundle-row">
+      <button type="button" class="bundle-row" data-quick="${m.id}" title="عرض تفاصيل ${esc(m.name)}">
         <img src="${esc(m.images && m.images[0] || placeholder(m))}" alt="" loading="lazy">
         <span class="bundle-row-name">${esc(m.name)}</span>
         ${m.price != null ? `<span class="bundle-row-price">${money(m.price)}</span>` : ''}
-      </div>`).join('');
+      </button>`).join('');
     const wa = String((DATA.meta || {}).whatsapp || '').replace(/\D/g, '');
-    const waLink = wa ? `<a class="text-link" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>` : '';
+    const bundleSub = [];
+    if (wa) bundleSub.push(`<a class="modal-sub-btn wa" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(`مرحباً، أستفسر عن حزمة: ${p.name}`)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
+    bundleSub.push(`<button type="button" class="modal-sub-btn" data-share-url>نسخ رابط الحزمة</button>`);
 
     $('#modal-body').innerHTML = `<div class="modal-grid">
       <div class="gallery">
@@ -682,9 +751,11 @@
         </div>
         <p class="stock-line ${soldOut(p) ? 'out' : ''}"><span class="dot"></span>${
           soldOut(p) ? 'نفدت الكمية' : 'الحزمة متوفرة'}</p>
-        <button class="btn" type="button" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
-          ${soldOut(p) ? 'نفدت الكمية' : 'أضف الحزمة إلى السلة'}</button>
-        ${waLink ? `<p class="modal-links">${waLink}</p>` : ''}
+        <div class="modal-actions">
+          <button class="btn wide" type="button" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
+            ${soldOut(p) ? 'نفدت الكمية' : 'أضف الحزمة إلى السلة'}</button>
+          <div class="modal-sub-actions">${bundleSub.join('')}</div>
+        </div>
       </div>
     </div>`;
 
@@ -759,7 +830,14 @@
     if (qty <= 0) cart.delete(p.id);
     else cart.set(p.id, Math.min(MAX_QTY, qty));
     saveCart();
-    if (delta > 0) toast(`تمت إضافة «${p.name}» إلى السلة`);
+    if (delta > 0) {
+      toast(`تمت إضافة «${p.name}» إلى السلة`);
+      $$(`[data-add="${p.id}"].add`).forEach((btn) => {
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        btn.classList.add('is-pop');
+      });
+    }
   }
 
   function removeLine(id) {
@@ -828,8 +906,12 @@
           <button class="remove" type="button" data-cart-remove="${p.id}">إزالة</button>
         </div>
       </div>`).join('')
-      : `<div class="cart-blank"><p>السلة فارغة.</p>
-         <p class="hint">اختر منتجاً من الكتالوج ثم اضغط «أضف».</p></div>`;
+      : `<div class="cart-blank">
+           <span class="cart-blank-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 3h2.6l2.5 11.2a1.8 1.8 0 0 0 1.8 1.4h7.6a1.8 1.8 0 0 0 1.8-1.4L20.8 7H6.2"/></svg></span>
+           <p>السلة فارغة حالياً</p>
+           <p class="hint">اختر عطرك المفضل من الكتالوج واضغط زر السلة لإضافته.</p>
+           <button type="button" class="btn" data-cart-close>تصفّح الكتالوج</button>
+         </div>`;
 
     const priced = lines.filter((l) => l.p.price != null);
     const total = priced.reduce((a, l) => a + l.p.price * l.qty, 0);
@@ -917,6 +999,8 @@
     if (state.min > bounds.min) q.set('min', state.min);
     if (state.max < bounds.max) q.set('max', state.max);
     if (state.sale) q.set('sale', '1');
+    if (state.bundlesOnly) q.set('bundles', '1');
+    if (state.newOnly) q.set('new', '1');
     if (state.inStock) q.set('stock', '1');
     if (state.minRating) q.set('rating', state.minRating);
     if (state.sort !== 'featured') q.set('sort', state.sort);
@@ -945,6 +1029,8 @@
     if (q.has('min')) state.min = Number(q.get('min'));
     if (q.has('max')) state.max = Number(q.get('max'));
     state.sale = q.get('sale') === '1';
+    state.bundlesOnly = q.get('bundles') === '1';
+    state.newOnly = q.get('new') === '1';
     state.inStock = q.get('stock') === '1';
     state.minRating = Number(q.get('rating') || 0);
     state.sort = q.get('sort') || 'newest';
@@ -956,38 +1042,20 @@
   function syncStickyOffset() {
     const bar = $('.topbar');
     const strip = $('#sale-strip');
-    const stripH = strip && !strip.hidden ? strip.getBoundingClientRect().height : 0;
+    const stripSticky = strip && !strip.hidden && getComputedStyle(strip).position === 'sticky';
+    const stripH = stripSticky ? strip.getBoundingClientRect().height : 0;
     document.documentElement.style.setProperty('--sale-h', Math.round(stripH) + 'px');
     if (bar) document.documentElement.style.setProperty('--stick', Math.round(bar.getBoundingClientRect().height + stripH) + 'px');
     watchStuck();
   }
 
-  // «is-stuck» عندما يتجاوز المؤشرُ حدَّ التثبيت — يعطي الشريط حداً فاصلاً وظلاً.
+  // «is-stuck» عندما يتجاوز المؤشرُ حدَّ التثبيت — يعطي الشريط حداً فاصلاً وظلاً داخل عمود النتائج فقط.
   function watchStuck() {
     const head = $('#results-head'), sentinel = $('.stuck-sentinel');
     if (!head || !sentinel) return;
     const limit = parseFloat(getComputedStyle(head).top) || 0;
     const stuck = sentinel.getBoundingClientRect().top < limit - 1;
     head.classList.toggle('is-stuck', stuck);
-    // عند التصاقه يمتد الشريط من حافة الشاشة إلى الأخرى، ويبقى المحتوى
-    // محاذياً لعمود النتائج: الامتداد يُحسب من موضع العمود الفعلي
-    // (الشريط يلتصق رأسياً فقط، فالموضع الأفقي ثابت).
-    if (stuck) {
-      const col = head.parentElement.getBoundingClientRect();
-      const W = document.documentElement.clientWidth;
-      const rtl = document.documentElement.dir === 'rtl';
-      const extStart = Math.max(0, rtl ? W - col.right : col.left);
-      const extEnd = Math.max(0, rtl ? col.left : W - col.right);
-      head.style.marginInlineStart = -extStart + 'px';
-      head.style.marginInlineEnd = -extEnd + 'px';
-      head.style.paddingInlineStart = extStart + 'px';
-      head.style.paddingInlineEnd = extEnd + 'px';
-    } else {
-      head.style.marginInlineStart = '';
-      head.style.marginInlineEnd = '';
-      head.style.paddingInlineStart = '';
-      head.style.paddingInlineEnd = '';
-    }
   }
 
   /* ---------- الواجهة العلوية المتحركة ---------- */
@@ -1074,10 +1142,13 @@
     ).join('');
     $$('#hero-stats dd[data-count]').forEach((dd) => countUp(dd, Number(dd.dataset.count)));
 
-    // شريط العلامات: نسختان من العناصر حتى يكون التمرير مستمراً بلا قفزات.
-    const brands = [...FACETS.brand.keys()].slice(0, 18);
-    const items = brands.map((b) => `<span class="marquee-item">${esc(b)}</span>`).join('');
-    $('#marquee-track').innerHTML = items + items;
+    // شريط العلامات: نسختان من العناصر حتى يكون التمرير مستمراً بلا قفزات (باستثناء «حزمة» و«غير محدد»).
+    const brands = [...FACETS.brand.keys()]
+      .filter((b) => b !== 'حزمة' && b !== 'غير محدد')
+      .slice(0, 18);
+    const items = brands.map((b) => `<button type="button" class="marquee-item" data-marquee-brand="${esc(b)}">${esc(b)}</button>`).join('');
+    const dupes = brands.map((b) => `<button type="button" class="marquee-item" data-marquee-brand="${esc(b)}" tabindex="-1" aria-hidden="true">${esc(b)}</button>`).join('');
+    $('#marquee-track').innerHTML = items + dupes;
 
     renderHeroSlides();
   }
@@ -1094,7 +1165,10 @@
           <span class="hero-cap-name">${esc(p.name)}</span>
           <span class="hero-cap-price">${priceText(p)}${isSale(p) ? `<s>${money(p.compare_at_price)}</s>` : ''}</span>
         </span>
-      </button>`).join('');
+      </button>`).join('')
+      + (picks.length > 1 ? `
+      <button type="button" class="hero-nav prev" data-hero-nav="-1" aria-label="العطر السابق"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" class="hero-nav next" data-hero-nav="1" aria-label="العطر التالي"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>` : '');
 
     $('#hero-dots').innerHTML = picks.map((p, i) =>
       `<button type="button" class="${i === 0 ? 'is-active' : ''}" data-hero-slide="${i}"
@@ -1207,11 +1281,45 @@
     let debounce;
 
     const search = $('#search');
+    const searchClear = $('#search-clear');
+    const searchToggle = $('#search-toggle');
+    const topbar = $('.topbar');
+    const setSearchOpen = (open) => {
+      if (!topbar) return;
+      topbar.classList.toggle('search-open', open);
+      if (searchToggle) {
+        searchToggle.setAttribute('aria-expanded', String(open));
+        searchToggle.classList.toggle('is-active', open || !!state.q);
+      }
+      syncStickyOffset();
+      if (open) search.focus();
+    };
+    const syncSearchClear = () => {
+      if (searchClear) searchClear.hidden = !search.value;
+      if (searchToggle && topbar) {
+        searchToggle.classList.toggle('is-active', topbar.classList.contains('search-open') || !!search.value);
+      }
+    };
     search.value = state.q;
+    if (state.q && topbar) topbar.classList.add('search-open');
+    syncSearchClear();
+    if (searchToggle) {
+      searchToggle.addEventListener('click', () => setSearchOpen(!topbar.classList.contains('search-open')));
+    }
     search.addEventListener('input', () => {
+      syncSearchClear();
       clearTimeout(debounce);
       debounce = setTimeout(() => { state.q = search.value.trim(); render(); }, 180);
     });
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        search.value = '';
+        state.q = '';
+        syncSearchClear();
+        search.focus();
+        update();
+      });
+    }
 
     $('#sort').value = state.sort;
     $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
@@ -1303,6 +1411,57 @@
       const chip = e.target.closest('.chip button');
       if (chip) { removeFilter(chip.dataset.group, chip.dataset.value); return; }
 
+      const qp = e.target.closest('[data-qp]');
+      if (qp) {
+        const kind = qp.dataset.qp;
+        const cats = state.attrs['التصنيف'] || (state.attrs['التصنيف'] = new Set());
+        const wasSame =
+          (kind === 'bundles' && state.bundlesOnly && !state.newOnly && !cats.size) ||
+          (kind === 'new' && state.newOnly && !state.bundlesOnly && !cats.size) ||
+          (kind === 'cat' && !state.bundlesOnly && !state.newOnly && cats.size === 1 && cats.has(qp.dataset.qpVal));
+
+        state.bundlesOnly = false;
+        state.newOnly = false;
+        cats.clear();
+
+        if (!wasSame) {
+          if (kind === 'bundles') state.bundlesOnly = true;
+          else if (kind === 'new') state.newOnly = true;
+          else if (kind === 'cat') cats.add(qp.dataset.qpVal);
+        }
+        update();
+        return;
+      }
+
+      const mb = e.target.closest('[data-marquee-brand]');
+      if (mb) {
+        const brand = mb.dataset.marqueeBrand;
+        state.brands.clear();
+        state.brands.add(brand);
+        update();
+        jumpToResults();
+        toast(`تصفية حسب العلامة: ${brand}`);
+        return;
+      }
+
+      const hNav = e.target.closest('[data-hero-nav]');
+      if (hNav) { heroShow(heroCarousel.current + Number(hNav.dataset.heroNav)); return; }
+
+      const fAct = e.target.closest('[data-footer-action]');
+      if (fAct) {
+        const act = fAct.dataset.footerAction;
+        if (act === 'top') {
+          window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        } else if (act === 'bundles') {
+          state.bundlesOnly = true; state.newOnly = false;
+          if (state.attrs['التصنيف']) state.attrs['التصنيف'].clear();
+          update(); jumpToResults();
+        } else if (act === 'sale') {
+          state.sale = true; update(); jumpToResults();
+        }
+        return;
+      }
+
       const quick = e.target.closest('[data-quick]');
       if (quick) { openModal(quick.dataset.quick); return; }
 
@@ -1363,10 +1522,27 @@
     new IntersectionObserver(([entry]) => { heroCarousel.outOfView = !entry.isIntersecting; }, { threshold: 0 })
       .observe($('#hero'));
 
-    addEventListener('scroll', watchStuck, { passive: true });
+    const backTop = $('#back-to-top');
+    const syncBackTop = () => { if (backTop) backTop.hidden = window.scrollY < 600; };
+    if (backTop) {
+      backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      });
+    }
+    addEventListener('scroll', () => { watchStuck(); syncBackTop(); }, { passive: true });
     addEventListener('resize', syncStickyOffset);
+    syncBackTop();
 
-    $('#filters-toggle').addEventListener('click', () => $('#filters').classList.toggle('open'));
+    const setFiltersOpen = (open) => {
+      $('#filters').classList.toggle('open', open);
+      const bd = $('#filters-backdrop');
+      if (bd) bd.hidden = !open;
+    };
+    $('#filters-toggle').addEventListener('click', () => setFiltersOpen(!$('#filters').classList.contains('open')));
+    const fClose = $('#filters-close');
+    if (fClose) fClose.addEventListener('click', () => setFiltersOpen(false));
+    const fBackdrop = $('#filters-backdrop');
+    if (fBackdrop) fBackdrop.addEventListener('click', () => setFiltersOpen(false));
 
     $('#theme').addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -1375,7 +1551,16 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); closeCart(); $('#filters').classList.remove('open'); }
+      if (e.key === 'Escape') { closeModal(); closeCart(); setFiltersOpen(false); if (topbar && topbar.classList.contains('search-open')) setSearchOpen(false); }
+      if (!$('#modal').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const thumbs = $$('#modal .thumbs button');
+        if (thumbs.length > 1) {
+          const cur = thumbs.findIndex((b) => b.classList.contains('is-active'));
+          const rtl = document.documentElement.dir === 'rtl';
+          const dir = (e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+          thumbs[(cur + dir + thumbs.length) % thumbs.length].click();
+        }
+      }
       if (e.key === '/' && document.activeElement !== $('#search')) {
         e.preventDefault();
         $('#search').focus();
@@ -1392,10 +1577,16 @@
     else if (group === 'category') state.categories.delete(value);
     else if (group.startsWith('attr:')) state.attrs[group.slice(5)]?.delete(value);
     else if (group === 'sale') state.sale = false;
+    else if (group === 'bundles') state.bundlesOnly = false;
+    else if (group === 'new') state.newOnly = false;
     else if (group === 'stock') state.inStock = false;
     else if (group === 'rating') state.minRating = 0;
     else if (group === 'price') { state.min = bounds.min; state.max = bounds.max; }
-    else if (group === 'q') { state.q = ''; $('#search').value = ''; }
+    else if (group === 'q') {
+      state.q = '';
+      $('#search').value = '';
+      if ($('#search-clear')) $('#search-clear').hidden = true;
+    }
     update();
   }
 
@@ -1407,9 +1598,12 @@
     state.min = bounds.min;
     state.max = bounds.max;
     state.sale = false;
+    state.bundlesOnly = false;
+    state.newOnly = false;
     state.inStock = false;
     state.minRating = 0;
     $('#search').value = '';
+    if ($('#search-clear')) $('#search-clear').hidden = true;
     update();
   }
 
@@ -1545,9 +1739,15 @@
     // زر واتساب في الشريط العلوي: الرقم يُقرأ من بيانات الكتالوج حتى لا يتكرر في مكانين.
     const waDigits = String(meta.whatsapp || '').replace(/\D/g, '');
     const waBtn = $('#wa-chat');
-    if (waBtn && waDigits) {
-      waBtn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent('مرحباً، لدي استفسار عن منتجات قصر العطور')}`;
+    const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent('مرحباً، لدي استفسار عن منتجات قصر العطور')}` : '';
+    if (waBtn && waHref) {
+      waBtn.href = waHref;
       waBtn.hidden = false;
+    }
+    const footerWa = $('#footer-wa');
+    if (footerWa && waHref) {
+      footerWa.href = waHref;
+      footerWa.hidden = false;
     }
 
     buildFacets();
