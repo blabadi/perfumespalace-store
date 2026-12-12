@@ -1270,7 +1270,7 @@
     {
       "id": 3224,
       "sku": "PP-3224",
-      "name": "Al haramin Gold 999.9 (Tester) 100 ml الحرمين جولد",
+      "name": "Al haramin Gold  999.9 (Tester) 100 ml الحرمين جولد",
       "brand": "Alharamin",
       "category": "للجنسين",
       "price": 140.0,
@@ -5107,6 +5107,59 @@
         "2677",
         "3244",
         "3128"
+      ]
+    },
+    {
+      "id": 3574,
+      "sku": "PP-3574",
+      "name": "Alharamin gold 120 ml (Tester) الحرمين جولد تستر",
+      "brand": "Alharamin",
+      "category": "للجنسين",
+      "price": 140.0,
+      "compare_at_price": null,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/12/3574-alharamin-gold-120ml-tester.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "120 مل"
+      },
+      "tags": [],
+      "description": "بديل ايربا بيورا — أو دو بارفام 120 مل (تستر) مشابه لـ: Xerjoff Erba Pura",
+      "categories": [
+        "للجنسين"
+      ]
+    },
+    {
+      "id": 900021,
+      "name": "مجموعة التساتر",
+      "brand": "حزمة",
+      "price": 499.0,
+      "compare_at_price": null,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/11/3573-9pm-night-out-tester.jpg",
+        "images/2026/12/3574-alharamin-gold-120ml-tester.jpg",
+        "images/2026/11/3568-al-haramin-aqua-dubai-t-alt.jpg",
+        "images/2026/11/3226-al-haramin-ruby-tester-alt.jpg",
+        "images/2026/11/3230-al-haramin-tobacco-test-alt.jpg"
+      ],
+      "description": "حزمة تضم 5 منتجات أصلية بسعر واحد",
+      "attributes": {},
+      "visible": true,
+      "bundle": [
+        "3573",
+        "3574",
+        "3568",
+        "3226",
+        "3230"
       ]
     }
   ]

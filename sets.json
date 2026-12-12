@@ -62,7 +62,7 @@
           "eq": "حزمة"
         }
       },
-      "items": 16,
+      "items": 17,
       "ids": [
         "900005",
         "900006",
@@ -79,10 +79,11 @@
         "900017",
         "900018",
         "900019",
-        "900020"
+        "900020",
+        "900021"
       ],
       "metadata": {
-        "description": "حزمة — 16 منتج",
+        "description": "حزمة — 17 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=%D8%AD%D8%B2%D9%85%D8%A9",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3511-af-alt-2.jpg"
       }
@@ -181,7 +182,7 @@
           "eq": "Alharamin"
         }
       },
-      "items": 9,
+      "items": 10,
       "ids": [
         "3568",
         "3259",
@@ -191,10 +192,11 @@
         "3154",
         "3028",
         "2984",
-        "2676"
+        "2676",
+        "3574"
       ],
       "metadata": {
-        "description": "Alharamin — 9 منتج",
+        "description": "Alharamin — 10 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Alharamin",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3568-al-haramin-aqua-dubai-t-alt.jpg"
       }
