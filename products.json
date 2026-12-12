@@ -2252,7 +2252,7 @@
     {
       "id": 2961,
       "sku": "XXD-9047LP",
-      "name": "X Xandal – Extrait de Parfum إكس زاندال",
+      "name": "Aromatix X Xandal – Extrait de Parfum إكس زاندال",
       "brand": "French Avenue",
       "category": "للجنسين",
       "price": 150.0,
@@ -2277,7 +2277,7 @@
     {
       "id": 2960,
       "sku": "RTB-6259QF",
-      "name": "Royal Taboo – Extrait de Parfum رويال تابو",
+      "name": "Aromatix Royal Taboo – Extrait de Parfum رويال تابو",
       "brand": "French Avenue",
       "category": "رجالي",
       "price": 150.0,
@@ -5139,7 +5139,7 @@
       "name": "مجموعة التساتر",
       "brand": "حزمة",
       "price": 499.0,
-      "compare_at_price": null,
+      "compare_at_price": 579.0,
       "rating": 0.0,
       "reviews": 0,
       "stock": null,
@@ -5153,7 +5153,6 @@
       ],
       "description": "حزمة تضم 5 منتجات أصلية بسعر واحد",
       "attributes": {},
-      "visible": true,
       "bundle": [
         "3573",
         "3574",
@@ -5245,7 +5244,7 @@
       "name": "مجموعة اروماتكس الكاملة",
       "brand": "حزمة",
       "price": 750.0,
-      "compare_at_price": null,
+      "compare_at_price": 920.0,
       "rating": 0.0,
       "reviews": 0,
       "stock": null,
@@ -5260,7 +5259,6 @@
       ],
       "description": "حزمة تضم 6 منتجات أصلية بسعر واحد",
       "attributes": {},
-      "visible": true,
       "bundle": [
         "3503",
         "3473",
