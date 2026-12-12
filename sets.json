@@ -11,7 +11,7 @@
           "eq": "French Avenue"
         }
       },
-      "items": 34,
+      "items": 36,
       "ids": [
         "3564",
         "3562",
@@ -46,10 +46,12 @@
         "2560",
         "2559",
         "2558",
-        "900003"
+        "900003",
+        "3575",
+        "3577"
       ],
       "metadata": {
-        "description": "French Avenue — 34 منتج",
+        "description": "French Avenue — 36 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=French+Avenue",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/08/parfum-nabatieh-french-avenue.jpg"
       }
@@ -62,7 +64,7 @@
           "eq": "حزمة"
         }
       },
-      "items": 17,
+      "items": 18,
       "ids": [
         "900005",
         "900006",
@@ -80,10 +82,11 @@
         "900018",
         "900019",
         "900020",
-        "900021"
+        "900021",
+        "900022"
       ],
       "metadata": {
-        "description": "حزمة — 17 منتج",
+        "description": "حزمة — 18 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=%D8%AD%D8%B2%D9%85%D8%A9",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3511-af-alt-2.jpg"
       }
@@ -431,6 +434,25 @@
         "description": "BOIS 1920 — 2 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=BOIS+1920",
         "cover_image_url": "https://www.perfumespalace.store/images/2024/06/classic-bois-1920-1.jpg"
+      }
+    },
+    {
+      "name": "Bujairami",
+      "retailer_id": "set_bujairami",
+      "filter": {
+        "brand": {
+          "eq": "Bujairami"
+        }
+      },
+      "items": 2,
+      "ids": [
+        "900001",
+        "3576"
+      ],
+      "metadata": {
+        "description": "Bujairami — 2 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Bujairami",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/900001-bujairami-hectic-100ml-alt.jpg"
       }
     },
     {

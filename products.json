@@ -5161,6 +5161,114 @@
         "3226",
         "3230"
       ]
+    },
+    {
+      "id": 3575,
+      "sku": "PP-3575",
+      "name": "French Avenue Dusk Till Dawn Set (2×100ml) مجموعة داسك تيل دون",
+      "brand": "French Avenue",
+      "category": "للجنسين",
+      "price": 180.0,
+      "compare_at_price": 250.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/12/3575-dusk-till-dawn-set-1.jpg",
+        "images/2026/12/3575-dusk-till-dawn-set-2.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "2 × 100 مل"
+      },
+      "tags": [],
+      "description": "مجموعة Dusk Till Dawn من French Avenue تضم عطرين بحجم 100 مل لكل منهما:\n• Vulcan Feu (100 مل) — مشابه لـ: Stéphane Humbert Lucas God of Fire\n• Liquid Brun (100 مل) — مشابه لـ: Parfums de Marly Althaïr",
+      "categories": [
+        "للجنسين"
+      ]
+    },
+    {
+      "id": 3576,
+      "sku": "PP-3576",
+      "name": "Bujairami Too Damn Good 100ml بوجيرامي تو دام جود 100 مل",
+      "brand": "Bujairami",
+      "category": "للجنسين",
+      "price": 150.0,
+      "compare_at_price": 190.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/12/3576-bujairami-too-damn-good.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "علبة اصلية كاملة (100 مل)"
+      },
+      "tags": [],
+      "description": "عطر Bujairami Too Damn Good — إكسترايت دو بارفام 100 مل للجنسين، بديل مقارب لـ Byredo Bal d'Afrique. مشابه لـ: Byredo Bal d'Afrique",
+      "categories": [
+        "للجنسين"
+      ]
+    },
+    {
+      "id": 3577,
+      "sku": "PP-3577",
+      "name": "Aromatix Forbidden Fruit – Extrait de Parfum أروماتيكس فوربدن فروت",
+      "brand": "French Avenue",
+      "category": "للجنسين",
+      "price": 150.0,
+      "compare_at_price": 190.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/12/3577-aromatix-forbidden-fruit.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "علبة اصلية كاملة (100 مل)"
+      },
+      "tags": [
+        "French Avenue"
+      ],
+      "description": "عطر Aromatix Forbidden Fruit من French Avenue — إكسترايت دو بارفام 100 مل للجنسين، بديل سنغريا من لورينزو بازاليا بلمسة فاكهية دافئة (برتقال دموي، تفاح أحمر، خوخ، فانيلا وعنبر). مشابه لـ: Lorenzo Pazzaglia Sun-gria",
+      "categories": [
+        "للجنسين"
+      ]
+    },
+    {
+      "id": 900022,
+      "name": "مجموعة اروماتكس الكاملة",
+      "brand": "حزمة",
+      "price": 750.0,
+      "compare_at_price": null,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-12",
+      "images": [
+        "images/2026/11/3503-aromatix-magnatiqe-alt.jpg",
+        "images/2026/11/3473-aromatix-sun-kissed-alt.jpg",
+        "images/2026/11/3030-aromatix-platine-blanc-alt.jpg",
+        "images/2026/12/3577-aromatix-forbidden-fruit.jpg",
+        "images/2026/11/2960-royal-taboo-extrait-de-alt.jpg",
+        "images/2026/11/2961-x-xandal-extrait-de-pa-alt.jpg"
+      ],
+      "description": "حزمة تضم 6 منتجات أصلية بسعر واحد",
+      "attributes": {},
+      "visible": true,
+      "bundle": [
+        "3503",
+        "3473",
+        "3030",
+        "3577",
+        "2960",
+        "2961"
+      ]
     }
   ]
 }
