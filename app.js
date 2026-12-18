@@ -117,6 +117,7 @@
     sale: false,
     bundlesOnly: false,
     newOnly: false,
+    alt: '',
     inStock: false,
     minRating: 0,
     sort: 'newest',
@@ -125,6 +126,8 @@
 
   let DATA = { meta: {}, products: [] };
   let FACETS = {};
+  let ALT_INDEX = [];
+  let ALT_BY_KEY = new Map();
   let bounds = { min: 0, max: 0 };
   let hasRatings = false;   // بعض المتاجر لا تحمل أي تقييمات — تُخفى مجموعة التقييم
   let newestAdded = '';     // مرجع شارة «جديد»: أحدث منتج في الكتالوج
@@ -231,6 +234,7 @@
     if (skip !== 'sale' && state.sale && !isSale(p)) return false;
     if (skip !== 'bundles' && state.bundlesOnly && !isBundle(p)) return false;
     if (skip !== 'new' && state.newOnly && !isNew(p)) return false;
+    if (skip !== 'alt' && state.alt && !matchesAltFilter(p, state.alt)) return false;
     if (skip !== 'stock' && state.inStock && soldOut(p)) return false;
     if (skip !== 'rating' && state.minRating && p.rating < state.minRating) return false;
     if (state.q && !textMatch(p)) return false;
@@ -440,6 +444,7 @@
     if (state.sale) chips.push({ group: 'sale', value: '', text: 'عليها تخفيضات' });
     if (state.bundlesOnly) chips.push({ group: 'bundles', value: '', text: 'الحزم' });
     if (state.newOnly) chips.push({ group: 'new', value: '', text: 'جديد' });
+    if (state.alt) chips.push({ group: 'alt', value: '', text: `بديل: ${state.alt}` });
     if (state.inStock) chips.push({ group: 'stock', value: '', text: 'متوفر' });
     if (state.minRating) chips.push({ group: 'rating', value: String(state.minRating), text: `${state.minRating.toFixed(1)} وأعلى ★` });
     if (state.q) chips.push({ group: 'q', value: '', text: `«${state.q}»` });
@@ -472,7 +477,8 @@
     const isAllActive = !state.bundlesOnly && !state.newOnly && !selectedCats.size;
 
     const pills = [
-      `<button type="button" class="quick-pill${isAllActive ? ' is-active' : ''}" data-qp="all">الكل <span class="qp-n">${allCount}</span></button>`,
+      `<button type="button" class="quick-pill qp-alt${state.alt ? ' is-active' : ''}" data-open-alt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8-4.7-1.7 4.7-1.7Z"/></svg>ابحث عن بديل</button>`,
+      `<button type="button" class="quick-pill${isAllActive && !state.alt ? ' is-active' : ''}" data-qp="all">الكل <span class="qp-n">${allCount}</span></button>`,
     ];
     if (bundleCount) {
       pills.push(`<button type="button" class="quick-pill${state.bundlesOnly ? ' is-active' : ''}" data-qp="bundles">الحزم <span class="qp-n">${bundleCount}</span></button>`);
@@ -947,10 +953,430 @@
     lockScroll();
   }
 
-  // التمرير مقفل ما دامت نافذة التفاصيل أو السلة مفتوحة.
+  // التمرير مقفل ما دامت نافذة التفاصيل أو السلة أو مساعد البدائل مفتوحة.
   function lockScroll() {
-    const open = !$('#modal').hidden || !$('#cart-drawer').hidden;
+    const open = !$('#modal').hidden || !$('#cart-drawer').hidden || !$('#alt-modal').hidden;
     document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  /* ---------- ابحث عن بديل (Find Alternative) ---------- */
+  const stripAccents = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const normAlt = (s) => norm(stripAccents(s))
+    .replace(/[’'`´"]/g, '')
+    .replace(/[^a-z0-9\u0621-\u064A]+/g, ' ')
+    .trim();
+
+  // قاموس مرادفات عربي/إنجليزي لأشهر الدور والعطور لتسهيل البحث بأي لغة أو تهجئة.
+  const ALT_ALIASES = [
+    ['creed', 'كريد'],
+    ['aventus', 'افنتوس افينتوس أفنتوس أفينتوس افنتس'],
+    ['absolu', 'ابسولو أبسولو'],
+    ['green irish tweed', 'جرين ايرش تويد غرين ايرش'],
+    ['silver mountain water', 'سلفر ماونتن سيلفر ماونتن'],
+    ['centaurus', 'سينتاوروس سنتوروس'],
+    ['louis vuitton', 'لويس فيتون لوي فيتون lv'],
+    ['imagination', 'ايماجنيشن اماجنيشن ايماجينيشن'],
+    ['afternoon swim', 'افترنون سويم'],
+    ['pacific chill', 'باسيفيك تشيل'],
+    ['ombre nomade', 'امبري نوماد نوماد عود نوماد'],
+    ['xerjoff', 'زيرجوف زيرجف سيرجوف'],
+    ['erba pura', 'ايربا بورا ايربا بيورا اربا بورا'],
+    ['naxos', 'ناكسوس نكسوس'],
+    ['torino21', 'تورينو 21 تورينو21 torino 21'],
+    ['alexandria', 'الكسندريا اسكندرية'],
+    ['40 knots', '40 نوتس فورتي نوتس'],
+    ['paco rabanne', 'باكو رابان'],
+    ['invictus', 'انفكتس انفيكتوس انفكتوس'],
+    ['chanel', 'شانيل'],
+    ['bleu de chanel', 'بلو دي شانيل بلو شانيل'],
+    ['dior', 'ديور'],
+    ['sauvage', 'سوفاج سافاج'],
+    ['homme intense', 'هوم انتنس'],
+    ['giorgio armani', 'ارماني أرماني جورجيو ارماني'],
+    ['stronger with you', 'سترونغر سترونجر سترونغر وذ يو swy'],
+    ['acqua di gio', 'اكوا دي جيو اكوا ديجيو'],
+    ['baccarat rouge', 'بكرات روج بكارات روج باكارا روج br540 mfk maison francis kurkdjian'],
+    ['parfums de marly', 'دي مارلي ديمارلي بارفيومز دي مارلي pdm'],
+    ['althair', 'التير التاير ألتير ألتايار'],
+    ['layton', 'ليتون لايتون'],
+    ['greenley', 'جرينلي غرينلي'],
+    ['perseus', 'برسيوس بيرسيوس'],
+    ['kilian', 'كيليان'],
+    ['angels share', 'انجلز شير انجل شير أنجلز شير'],
+    ['smoking hot', 'سموكينج هوت'],
+    ['tom ford', 'توم فورد tf'],
+    ['ombre leather', 'امبري ليذر أومبري ليذر'],
+    ['tobacco vanille', 'توباكو فانيل توباكو فانيلا'],
+    ['tuscan leather', 'توسكان ليذر'],
+    ['bvlgari', 'بولغاري بولغري بلغاري bulgari'],
+    ['tygar', 'تايجر تايغر تيغر'],
+    ['ysl', 'واي اس ال سان لوران ايف سان لوران yves saint laurent'],
+    ['myslf', 'ماي سلف مايسلف myself'],
+    ['jean paul gaultier', 'جان بول غوتييه جان بول jpg'],
+    ['le male', 'لو مال لي ميل'],
+    ['ultra male', 'الترا ميل الترا مال'],
+    ['scandal', 'سكاندال سكاندل'],
+    ['le beau', 'لو بو لي بو'],
+    ['amouage', 'امواج أمواج'],
+    ['reflection', 'رفلكشن ريفلكشن'],
+    ['orto parisi', 'اورتو باريسي'],
+    ['megamare', 'ميجامير ميغامير ميجامار'],
+    ['byredo', 'بايريدو بيريدو'],
+    ['bal d afrique', 'بال دافريك بال دي افريك افريك'],
+    ['god of fire', 'جود اوف فاير قود اوف فاير اله النار shl stephane humbert lucas'],
+    ['sun gria', 'سنغريا سانغريا sungria'],
+    ['lorenzo pazzaglia', 'لورينزو بازاليا'],
+    ['initio', 'انيشيو انيتيو'],
+    ['side effect', 'سايد افكت'],
+    ['nishane', 'نيشاني'],
+    ['hacivat', 'هاشيفات هاسيفات'],
+    ['ganymede', 'جانيميد غانيميد'],
+    ['bois imperial', 'بويس امبريال بوا امبريال'],
+    ['black afgano', 'بلاك افغانو بلاك افغاني'],
+    ['arabians tonka', 'اريبيان تونكا عربيان تونكا'],
+    ['halfeti', 'هالفيتي حالفيتي'],
+    ['gris charnel', 'جري شارنيل غري شارنيل'],
+    ['the one', 'ذا ون dolce gabbana d&g'],
+    ['born in roma', 'بورن ان روما فالنتينو'],
+    ['givenchy', 'جيفنشي'],
+    ['gentleman', 'جنتلمان'],
+    ['gucci', 'غوتشي قوتشي'],
+    ['vanilla powder', 'فانيلا باودر'],
+    ['jazz club', 'جاز كلوب'],
+    ['never ending summer', 'نيفر ايندنج سمر'],
+    ['blonde amber', 'بلوند عنبر'],
+    ['thomas kosmala', 'توماس كوسمالا no 4'],
+  ];
+
+  const ALT_CANON = new Map([
+    ['mfk baccarat rouge 540', 'MFK Baccarat Rouge 540'],
+    ['maison francis kurkdjian baccarat rouge 540', 'MFK Baccarat Rouge 540'],
+    ['ysl myself', 'YSL MYSLF'],
+    ['ysl myslf', 'YSL MYSLF'],
+    ['thomas kosmala no 4', 'Thomas Kosmala No. 4 Apres L\'Amour'],
+    ['thomas kosmala no 4 apres l amour', 'Thomas Kosmala No. 4 Apres L\'Amour'],
+    ['parfums de marly althair', 'Parfums de Marly Althaïr'],
+    ['penhaligons halfeti cedar', 'Penhaligon\'s Halfeti Cedar'],
+    ['penhaligon s halfeti cedar', 'Penhaligon\'s Halfeti Cedar'],
+  ]);
+
+  function canonicalOriginal(raw) {
+    const clean = String(raw || '').trim().replace(/[.\s]+$/, '').replace(/’/g, '\'');
+    const key = normAlt(clean);
+    const display = ALT_CANON.get(key) || clean;
+    return { key: normAlt(display), name: display };
+  }
+
+  function extractOriginals(p) {
+    if (isBundle(p)) return [];
+    const desc = String(p.description || '');
+    const out = [];
+    const seen = new Set();
+    const re = /مشابه\s*لـ?\s*:\s*([^\n]+)/g;
+    let m;
+    while ((m = re.exec(desc)) !== null) {
+      for (const part of m[1].split(/\s*\+\s*/)) {
+        const c = canonicalOriginal(part);
+        if (c.key && !seen.has(c.key)) {
+          seen.add(c.key);
+          out.push(c);
+        }
+      }
+    }
+    return out;
+  }
+
+  function buildAltIndex() {
+    const map = new Map();
+    for (const p of DATA.products) {
+      const origs = extractOriginals(p);
+      p._inspiredBy = origs.map((o) => o.name);
+      for (const o of origs) {
+        if (!map.has(o.key)) {
+          map.set(o.key, { key: o.key, name: o.name, products: [], bundles: [], origProduct: null });
+        }
+        map.get(o.key).products.push(p);
+      }
+    }
+
+    const bundles = DATA.products.filter(isBundle);
+    const nonAlts = DATA.products.filter((p) => !isBundle(p) && (!p._inspiredBy || !p._inspiredBy.length));
+
+    for (const entry of map.values()) {
+      const prodIds = new Set(entry.products.map((p) => String(p.id)));
+      entry.bundles = bundles.filter((b) => (b.bundle || []).some((id) => prodIds.has(String(id))));
+
+      // ابحث إن كان العطر الأصلي نفسه متوفراً في الكتالوج (نفضّل أقرب مطابقة بعدد الكلمات الإنجليزية).
+      const nameTokens = entry.key.split(' ').filter((w) => w.length > 1);
+      const origCandidates = nonAlts
+        .map((p) => {
+          const hay = normAlt(`${p.brand || ''} ${p.name || ''}`);
+          if (nameTokens.length < 2 || !nameTokens.every((t) => hay.includes(t))) return null;
+          const enWords = hay.split(' ').filter((w) => /^[a-z0-9]+$/.test(w));
+          const extra = enWords.filter((w) => !nameTokens.includes(w)).length;
+          return { p, extra };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.extra - b.extra);
+      entry.origProduct = origCandidates.length && origCandidates[0].extra <= 1 ? origCandidates[0].p : null;
+
+      // اجمع نصاً نظيفاً للبحث من اسم العطر الأصلي + المرادفات العربية/الإنجليزية فقط (بلا ضوضاء من أوصاف المنتجات).
+      const extra = [];
+      for (const [en, ar] of ALT_ALIASES) {
+        if (entry.key.includes(en)) extra.push(ar);
+      }
+      entry.searchBlob = normAlt(`${entry.name} ${extra.join(' ')}`);
+      entry.tokens = [...new Set(entry.searchBlob.split(' ').filter(Boolean))];
+      entry.keyTokens = entry.key.split(' ').filter(Boolean);
+    }
+
+    ALT_INDEX = [...map.values()].sort((a, b) =>
+      (b.products.length - a.products.length) || a.name.localeCompare(b.name, 'en'));
+    ALT_BY_KEY = new Map(ALT_INDEX.map((e) => [e.key, e]));
+  }
+
+  // مسافة تحرير صغيرة لتجاوز الأخطاء الإملائية البسيطة مثل aventos / imagintion.
+  function editDist(a, b, max = 2) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const curr = [i];
+      let rowMin = i;
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        const v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        curr.push(v);
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > max) return max + 1;
+      prev = curr;
+    }
+    return prev[b.length];
+  }
+
+  const ALT_STOP_WORDS = new Set(['بديل', 'عطر', 'عن', 'ل', 'مشابه', 'شبيه', 'alternative', 'for', 'similar', 'to', 'inspired', 'by', 'clone', 'dupe', 'perfume', 'fragrance']);
+
+  function cleanAltQuery(raw) {
+    const words = normAlt(raw).split(' ').filter(Boolean);
+    const filtered = words.filter((w) => !ALT_STOP_WORDS.has(w));
+    return (filtered.length ? filtered : words).join(' ');
+  }
+
+  function scoreAltEntry(entry, cleanQ) {
+    if (!cleanQ) return 0;
+    if (entry.key === cleanQ) return 2000;
+
+    const qTokens = cleanQ.split(' ').filter(Boolean);
+    let score = 0;
+    let exactCount = 0;
+
+    for (const qt of qTokens) {
+      if (entry.keyTokens.includes(qt)) {
+        score += 220; exactCount++; continue;
+      }
+      if (entry.tokens.includes(qt)) {
+        score += 190; exactCount++; continue;
+      }
+      if (qt.length >= 3 && entry.tokens.some((t) => t.startsWith(qt) || (qt.length >= 4 && t.includes(qt)))) {
+        score += 130; continue;
+      }
+      if (qt.length >= 4) {
+        const limit = qt.length >= 8 ? 2 : 1;
+        const fuzzy = entry.tokens.some((t) => t.length >= 4 && Math.abs(t.length - qt.length) <= limit && editDist(qt, t, limit) <= limit);
+        if (fuzzy) { score += 75; continue; }
+      }
+      // كل كلمات البحث يجب أن تطابق العطر الأصلي كي لا تظهر عطور غير ذات صلة.
+      return 0;
+    }
+
+    // مكافأة للمطابقة الدقيقة لعدد الكلمات (مثلاً Creed Aventus يتقدم على Creed Aventus Absolu)
+    if (exactCount === qTokens.length && qTokens.length === entry.keyTokens.length) score += 900;
+    else if (entry.key.includes(cleanQ)) score += 300;
+    return score + entry.products.length * 3;
+  }
+
+  function findAltEntries(rawQuery) {
+    const exact = ALT_BY_KEY.get(normAlt(rawQuery));
+    const cleanQ = cleanAltQuery(rawQuery);
+    if (!cleanQ) return ALT_INDEX.slice(0, 12);
+    const scored = ALT_INDEX
+      .map((entry) => ({ entry, score: entry === exact ? 3000 : scoreAltEntry(entry, cleanQ) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || b.entry.products.length - a.entry.products.length);
+    return scored.map((x) => x.entry);
+  }
+
+  function matchesAltFilter(p, altValue) {
+    const exact = ALT_BY_KEY.get(normAlt(altValue));
+    const entries = exact ? [exact] : findAltEntries(altValue);
+    if (!entries.length) return false;
+    const ids = new Set();
+    for (const e of entries) {
+      e.products.forEach((x) => ids.add(x.id));
+      e.bundles.forEach((b) => ids.add(b.id));
+    }
+    return ids.has(p.id);
+  }
+
+  const altUI = { query: '', selectedKey: '' };
+
+  function openAltModal(initialQuery = '') {
+    const modal = $('#alt-modal');
+    if (!modal) return;
+    altUI.query = initialQuery || state.alt || '';
+    const exact = ALT_BY_KEY.get(normAlt(altUI.query));
+    altUI.selectedKey = exact ? exact.key : '';
+    const input = $('#alt-search');
+    if (input) input.value = altUI.query;
+    const clr = $('#alt-clear');
+    if (clr) clr.hidden = !altUI.query;
+    renderAltModal();
+    modal.hidden = false;
+    lockScroll();
+    if (input) setTimeout(() => { input.focus(); input.select(); }, 30);
+  }
+
+  function closeAltModal() {
+    const modal = $('#alt-modal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    lockScroll();
+  }
+
+  function altItemHtml(p, matchLabel) {
+    const qty = cart.get(p.id) || 0;
+    const inCart = qty > 0;
+    return `<article class="alt-item">
+      <button type="button" class="alt-thumb" data-quick="${p.id}" aria-label="عرض تفاصيل «${esc(p.name)}»">
+        ${isBundle(p) ? collageHtml(p) : imgTag(p)}
+      </button>
+      <div class="alt-info">
+        ${matchLabel ? `<span class="alt-match-tag">${esc(matchLabel)}</span>` : ''}
+        <p class="alt-item-brand">${esc(p.brand)}</p>
+        <h4 class="alt-item-name"><button type="button" data-quick="${p.id}">${esc(p.name)}</button></h4>
+        <div class="alt-item-foot">
+          <div class="alt-item-price">
+            <span>${priceText(p)}</span>
+            ${isSale(p) ? `<s>${money(p.compare_at_price)}</s>` : ''}
+          </div>
+          <button type="button" class="alt-item-add${inCart ? ' has-qty' : ''}" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
+            ${soldOut(p) ? 'نفدت' : (inCart ? `في السلة (${qty})` : 'أضف للسلة')}
+          </button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderAltModal() {
+    const sugHost = $('#alt-suggestions');
+    const resHost = $('#alt-results');
+    if (!sugHost || !resHost) return;
+
+    const rawQ = altUI.query.trim();
+    const matches = rawQ ? findAltEntries(rawQ) : ALT_INDEX.slice(0, 12);
+    const topScore = rawQ && matches.length ? scoreAltEntry(matches[0], cleanAltQuery(rawQ)) : 0;
+    const autoExact = rawQ && matches.length && (matches.length === 1 || topScore >= 1200) && altUI.selectedKey !== '__all__';
+    const activeEntry = altUI.selectedKey && altUI.selectedKey !== '__all__'
+      ? ALT_BY_KEY.get(altUI.selectedKey)
+      : (autoExact ? matches[0] : null);
+    resHost.scrollTop = 0;
+
+    // شريط اقتراحات العطور الأصلية
+    if (!rawQ) {
+      sugHost.innerHTML = `<span class="alt-sug-label">الأكثر طلباً — اختر عطراً أصلياً:</span>` +
+        matches.map((e) => `<button type="button" class="alt-pill${altUI.selectedKey === e.key ? ' is-active' : ''}" data-alt-pick="${esc(e.key)}">${esc(e.name)} <span class="ap-n">${e.products.length}</span></button>`).join('');
+    } else if (matches.length) {
+      const showAllBtn = matches.length > 1
+        ? `<button type="button" class="alt-pill${!activeEntry ? ' is-active' : ''}" data-alt-pick="__all__">كل المطابقات <span class="ap-n">${matches.length}</span></button>` : '';
+      sugHost.innerHTML = `<span class="alt-sug-label">عطور أصلية مطابقة:</span>` + showAllBtn +
+        matches.slice(0, 10).map((e) => `<button type="button" class="alt-pill${activeEntry && activeEntry.key === e.key ? ' is-active' : ''}" data-alt-pick="${esc(e.key)}">${esc(e.name)} <span class="ap-n">${e.products.length}</span></button>`).join('');
+    } else {
+      sugHost.innerHTML = '';
+    }
+
+    // حالة البداية (لا يوجد بحث ولا اختيار بعد): نعرض نبذة عن أشهر البدائل فور الفتح
+    if (!rawQ && !activeEntry) {
+      const featured = ALT_INDEX.slice(0, 4);
+      const cards = [];
+      const seen = new Set();
+      for (const e of featured) {
+        for (const p of e.products.slice(0, 2)) {
+          if (seen.has(p.id)) continue;
+          seen.add(p.id);
+          cards.push(altItemHtml(p, `بديل ${e.name}`));
+        }
+      }
+      resHost.innerHTML = `
+        <p class="alt-section-title">أشهر البدائل في الكتالوج (${ALT_INDEX.length} عطراً أصلياً متوفراً له بدائل)</p>
+        <div class="alt-grid">${cards.slice(0, 6).join('')}</div>`;
+      return;
+    }
+
+    // لا توجد نتائج مطابقة → زر واتساب لطلب البديل
+    if (!matches.length) {
+      const waDigits = String((DATA.meta || {}).whatsapp || '').replace(/\D/g, '');
+      const waUrl = waDigits
+        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(`مرحباً، أبحث عن بديل لعطر: ${rawQ}`)}` : '';
+      resHost.innerHTML = `<div class="alt-empty">
+        <h3>لم نجد بديلاً مطابقاً لـ «${esc(rawQ)}» حالياً</h3>
+        <p>جرّب كتابة اسم الدار أو جزء من الاسم (مثل Aventus أو كريد أو Imagination)، أو راسلنا مباشرة وسنقترح لك أقرب بديل متوفر لدينا.</p>
+        ${waUrl ? `<a class="btn wa-checkout" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">اسألنا عن بديل عبر واتساب</a>` : ''}
+      </div>`;
+      return;
+    }
+
+    const entriesToShow = activeEntry ? [activeEntry] : matches;
+    const altProducts = [];
+    const seenProd = new Set();
+    for (const e of entriesToShow) {
+      for (const p of e.products) {
+        if (seenProd.has(p.id)) continue;
+        seenProd.add(p.id);
+        altProducts.push({ p, label: `بديل ${e.name}` });
+      }
+    }
+    altProducts.sort((a, b) => (a.p.price ?? Infinity) - (b.p.price ?? Infinity));
+
+    const bundleList = [];
+    const seenBundle = new Set();
+    for (const e of entriesToShow) {
+      for (const b of e.bundles) {
+        if (seenBundle.has(b.id)) continue;
+        seenBundle.add(b.id);
+        bundleList.push(b);
+      }
+    }
+
+    const priced = altProducts.map((x) => x.p.price).filter((n) => typeof n === 'number');
+    const minPrice = priced.length ? Math.min(...priced) : null;
+    const origP = activeEntry && activeEntry.origProduct;
+    let saveLine = '';
+    if (origP && typeof origP.price === 'number' && minPrice != null && origP.price > minPrice) {
+      saveLine = `تبدأ من ${money(minPrice)} · وفّر حتى ${money(origP.price - minPrice)} مقارنة بالأصلي (${money(origP.price)})`;
+    } else if (minPrice != null) {
+      saveLine = `البدائل تبدأ من ${money(minPrice)}`;
+    }
+
+    const applyVal = activeEntry ? activeEntry.name : rawQ;
+    const heading = activeEntry
+      ? `بدائل ${activeEntry.name} (${altProducts.length})`
+      : `وجدنا ${altProducts.length} بديلاً مطابقاً لـ «${rawQ}»`;
+
+    resHost.innerHTML = `
+      <div class="alt-summary">
+        <div class="alt-summary-text">
+          <p class="alt-summary-title">${esc(heading)}</p>
+          ${saveLine ? `<p class="alt-summary-save">${esc(saveLine)}</p>` : ''}
+        </div>
+        <div class="alt-summary-actions">
+          ${origP ? `<button type="button" class="alt-orig-btn" data-quick="${origP.id}">العطر الأصلي (${priceText(origP)})</button>` : ''}
+          <button type="button" class="alt-apply-btn" data-alt-apply="${esc(applyVal)}">عرض النتائج في الكتالوج</button>
+        </div>
+      </div>
+      <div class="alt-grid">${altProducts.map(({ p, label }) => altItemHtml(p, label)).join('')}</div>
+      ${bundleList.length ? `
+        <p class="alt-section-title">حزم توفيرية تحتوي على هذه البدائل (${bundleList.length})</p>
+        <div class="alt-grid">${bundleList.map((b) => altItemHtml(b, `حزمة ×${bundleMembers(b).length}`)).join('')}</div>` : ''}`;
   }
 
   let toastTimer;
@@ -1001,6 +1427,7 @@
     if (state.sale) q.set('sale', '1');
     if (state.bundlesOnly) q.set('bundles', '1');
     if (state.newOnly) q.set('new', '1');
+    if (state.alt) q.set('alt', state.alt);
     if (state.inStock) q.set('stock', '1');
     if (state.minRating) q.set('rating', state.minRating);
     if (state.sort !== 'featured') q.set('sort', state.sort);
@@ -1031,6 +1458,7 @@
     state.sale = q.get('sale') === '1';
     state.bundlesOnly = q.get('bundles') === '1';
     state.newOnly = q.get('new') === '1';
+    state.alt = q.get('alt') || '';
     state.inStock = q.get('stock') === '1';
     state.minRating = Number(q.get('rating') || 0);
     state.sort = q.get('sort') || 'newest';
@@ -1411,6 +1839,33 @@
       const chip = e.target.closest('.chip button');
       if (chip) { removeFilter(chip.dataset.group, chip.dataset.value); return; }
 
+      if (e.target.closest('[data-open-alt]')) { openAltModal(); return; }
+      if (e.target.closest('[data-alt-close]')) { closeAltModal(); return; }
+
+      const altPick = e.target.closest('[data-alt-pick]');
+      if (altPick) {
+        const key = altPick.dataset.altPick;
+        altUI.selectedKey = key;
+        if (key && ALT_BY_KEY.has(key)) {
+          altUI.query = ALT_BY_KEY.get(key).name;
+          const inp = $('#alt-search');
+          if (inp) inp.value = altUI.query;
+          if ($('#alt-clear')) $('#alt-clear').hidden = false;
+        }
+        renderAltModal();
+        return;
+      }
+
+      const altApply = e.target.closest('[data-alt-apply]');
+      if (altApply) {
+        state.alt = altApply.dataset.altApply;
+        closeAltModal();
+        update();
+        jumpToResults();
+        toast(`عرض بدائل: ${state.alt}`);
+        return;
+      }
+
       const qp = e.target.closest('[data-qp]');
       if (qp) {
         const kind = qp.dataset.qp;
@@ -1423,6 +1878,7 @@
         state.bundlesOnly = false;
         state.newOnly = false;
         cats.clear();
+        if (kind === 'all') state.alt = '';
 
         if (!wasSame) {
           if (kind === 'bundles') state.bundlesOnly = true;
@@ -1452,6 +1908,8 @@
         const act = fAct.dataset.footerAction;
         if (act === 'top') {
           window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        } else if (act === 'alt') {
+          openAltModal();
         } else if (act === 'bundles') {
           state.bundlesOnly = true; state.newOnly = false;
           if (state.attrs['التصنيف']) state.attrs['التصنيف'].clear();
@@ -1492,8 +1950,32 @@
     $('#empty-clear').addEventListener('click', clearAll);
     $('#chips-clear').addEventListener('click', clearAll);
 
-    // أزرار الواجهة العلوية
+    // أزرار الواجهة العلوية ومساعد البدائل
     $('#hero-browse').addEventListener('click', jumpToResults);
+    if ($('#hero-alt')) $('#hero-alt').addEventListener('click', () => openAltModal());
+    if ($('#alt-open')) $('#alt-open').addEventListener('click', () => openAltModal());
+    const altInput = $('#alt-search');
+    const altClear = $('#alt-clear');
+    if (altInput) {
+      let altDeb;
+      altInput.addEventListener('input', () => {
+        altUI.query = altInput.value;
+        altUI.selectedKey = '';
+        if (altClear) altClear.hidden = !altInput.value;
+        clearTimeout(altDeb);
+        altDeb = setTimeout(renderAltModal, 100);
+      });
+    }
+    if (altClear && altInput) {
+      altClear.addEventListener('click', () => {
+        altInput.value = '';
+        altUI.query = '';
+        altUI.selectedKey = '';
+        altClear.hidden = true;
+        renderAltModal();
+        altInput.focus();
+      });
+    }
     $('#hero-sale').addEventListener('click', () => {
       state.sale = true;
       update();
@@ -1551,7 +2033,13 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); closeCart(); setFiltersOpen(false); if (topbar && topbar.classList.contains('search-open')) setSearchOpen(false); }
+      if (e.key === 'Escape') {
+        if (!$('#modal').hidden) { closeModal(); return; }
+        closeCart();
+        closeAltModal();
+        setFiltersOpen(false);
+        if (topbar && topbar.classList.contains('search-open')) setSearchOpen(false);
+      }
       if (!$('#modal').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         const thumbs = $$('#modal .thumbs button');
         if (thumbs.length > 1) {
@@ -1579,6 +2067,7 @@
     else if (group === 'sale') state.sale = false;
     else if (group === 'bundles') state.bundlesOnly = false;
     else if (group === 'new') state.newOnly = false;
+    else if (group === 'alt') state.alt = '';
     else if (group === 'stock') state.inStock = false;
     else if (group === 'rating') state.minRating = 0;
     else if (group === 'price') { state.min = bounds.min; state.max = bounds.max; }
@@ -1600,6 +2089,7 @@
     state.sale = false;
     state.bundlesOnly = false;
     state.newOnly = false;
+    state.alt = '';
     state.inStock = false;
     state.minRating = 0;
     $('#search').value = '';
@@ -1751,6 +2241,7 @@
     }
 
     buildFacets();
+    buildAltIndex();
     readState();
     state.min = Math.max(bounds.min, Math.min(state.min, bounds.max));
     state.max = Math.min(bounds.max, Math.max(state.max, bounds.min));
