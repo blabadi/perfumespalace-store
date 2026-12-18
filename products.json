@@ -1093,7 +1093,8 @@
       "description": "بديل زيرجوف 40 نوتس\n40 knots مشابه ل : Xerjoff 40 Knots",
       "categories": [
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Gulf-Orchid/Yacht-Club-103448.html"
     },
     {
       "id": 3293,
@@ -1165,7 +1166,8 @@
       "description": "بديل اريبيان تونكا\nتركيز اكستريت دي بارفام مشابه ل : Montale Arabians Tonka",
       "categories": [
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Al-Haramain-Perfumes/Amber-Oud-Dubai-Night-96481.html"
     },
     {
       "id": 3251,
@@ -1338,7 +1340,8 @@
       "description": "بديل بلو دي شانيل مشابه ل : Chanel Bleu de Chanel",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Al-Haramain-Perfumes/Amber-Oud-Bleu-Edition-73206.html"
     },
     {
       "id": 3211,
@@ -1574,7 +1577,8 @@
       "description": "بديل افتر نون سويم مشابه ل : Louis Vuitton Afternoon Swim",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/MAISON-ASRAR/DXB-111148.html"
     },
     {
       "id": 3139,
@@ -1783,7 +1787,8 @@
       "description": "بديل لوم ايديال بلاتين تركيز اكستريت دي بارفام مشابه ل : Guerlain L'Homme Idéal Platine Privé",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/French-Avenue/Arsh-95173.html"
     },
     {
       "id": 3041,
@@ -1838,7 +1843,8 @@
       "description": "بديل ساند دانس من ستيفن لوكاس مشابه ل : Stephane Humbert Lucas Sand Dance",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/French-Avenue/Vulcan-Sable-105521.html"
     },
     {
       "id": 3030,
@@ -2330,7 +2336,8 @@
       "description": "مستوحى من Creed Centarus – عطر شرقي فاخر بتركيز إكستريت دي بارفيوم بلمسة التبغ الدافئ والياسمين العطري مشابه ل : Creed Centaurus",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Aromatix-X-French-Avenue/Royal-Taboo-99330.html"
     },
     {
       "id": 2959,
@@ -3033,7 +3040,8 @@
       "description": "",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/French-Avenue/Royal-Blend-Bourbon-103478.html"
     },
     {
       "id": 2818,
@@ -3248,7 +3256,8 @@
       "categories": [
         "تقسيمات و عينات",
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Sospiro-Perfumes/Vibrato-75930.html"
     },
     {
       "id": 2769,
@@ -4378,7 +4387,8 @@
       "description": "",
       "categories": [
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Bois-1920/Classic-1920-3694.html"
     },
     {
       "id": 2304,
@@ -4587,7 +4597,8 @@
       "description": "",
       "categories": [
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Tiziana-Terenzi/Afrodite-52599.html"
     },
     {
       "id": 2061,
@@ -5337,6 +5348,36 @@
         "2960",
         "2961"
       ]
+    },
+    {
+      "id": 3578,
+      "sku": "PP-3578",
+      "name": "Afnan 9PM Gift Set (3pcs) مجموعة أفنان 9 بي إم (عطر + شاور جل + ديودرنت)",
+      "brand": "Afnan",
+      "category": "رجالي",
+      "price": 150.0,
+      "compare_at_price": 200.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-19",
+      "images": [
+        "images/2026/12/3578-afnan-9pm-gift-set.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "عطر 100 مل + شاور جل 150 مل + ديودرنت 150 مل"
+      },
+      "tags": [
+        "Afnan",
+        "9pm",
+        "Gift Set"
+      ],
+      "description": "مجموعة هدايا Afnan 9PM الأصلية للرجال (3 قطع) — بديل الترا ميل من جون بول غولتييه:\n• عطر Afnan 9PM أو دو بارفام (100 مل) — مشابه لـ: Jean Paul Gaultier Ultra Male\n• شاور جل معطّر Shower Gel (150 مل)\n• مزيل عرق بخاخ Deodorant Spray (150 مل)",
+      "categories": [
+        "رجالي"
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Afnan/9pm-65414.html"
     }
   ]
 }

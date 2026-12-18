@@ -92,6 +92,35 @@
       }
     },
     {
+      "name": "Afnan",
+      "retailer_id": "set_afnan",
+      "filter": {
+        "brand": {
+          "eq": "Afnan"
+        }
+      },
+      "items": 12,
+      "ids": [
+        "3573",
+        "3511",
+        "3147",
+        "3128",
+        "2854",
+        "2845",
+        "2841",
+        "2581",
+        "2579",
+        "2381",
+        "2376",
+        "3578"
+      ],
+      "metadata": {
+        "description": "Afnan — 12 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Afnan",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3573-9pm-night-out-tester.jpg"
+      }
+    },
+    {
       "name": "Paris Corner",
       "retailer_id": "set_paris_corner",
       "filter": {
@@ -118,34 +147,6 @@
         "description": "Paris Corner — 12 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Paris+Corner",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/2959-prodigy-eau-de-parfum-alt.jpg"
-      }
-    },
-    {
-      "name": "Afnan",
-      "retailer_id": "set_afnan",
-      "filter": {
-        "brand": {
-          "eq": "Afnan"
-        }
-      },
-      "items": 11,
-      "ids": [
-        "3573",
-        "3511",
-        "3147",
-        "3128",
-        "2854",
-        "2845",
-        "2841",
-        "2581",
-        "2579",
-        "2381",
-        "2376"
-      ],
-      "metadata": {
-        "description": "Afnan — 11 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Afnan",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3573-9pm-night-out-tester.jpg"
       }
     },
     {
