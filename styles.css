@@ -769,6 +769,17 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   color: var(--ink);
 }
 .modal-sub-btn.wa:hover { background: color-mix(in srgb, #25d366 24%, var(--surface)); border-color: #25d366; }
+.modal-sub-btn.frag {
+  width: 100%;
+  background: color-mix(in srgb, var(--gold) 11%, var(--surface));
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--line));
+  color: var(--ink);
+}
+.modal-sub-btn.frag svg { width: 15px; height: 15px; color: var(--logo-gold); flex: none; }
+.modal-sub-btn.frag:hover {
+  background: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  border-color: var(--gold);
+}
 .modal-links { font-size: 13px; margin: 14px 0 0; color: var(--ink-3); }
 .text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 button.text-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }

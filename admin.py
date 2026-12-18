@@ -164,6 +164,7 @@ def rows_for_page():
             "reason": why_hidden(p, meta),
             "image": images[0] if images else "",
             "attributes": p.get("attributes") or {},
+            "fragrantica": p.get("fragrantica") or "",
         })
     return out, meta
 
@@ -340,6 +341,21 @@ def apply_edit(products, meta, payload):
                 row["attributes"] = clean
             elif "attributes" in row:
                 del row["attributes"]
+
+    if "fragrantica" in payload:
+        raw_url = (payload.get("fragrantica") or "").strip()
+        if raw_url:
+            if not re.match(r"^https?://(www\.)?(fragranticarabia|fragrantica)\.com/perfumes?/\S+$", raw_url, re.I):
+                raise ValueError("Fragrantica URL must be on fragranticarabia.com/perfumes/... or fragrantica.com/perfume/...")
+            raw_url = re.sub(r"^https?://(www\.)?(fragranticarabia|fragrantica)\.com/perfumes?/",
+                             "https://www.fragranticarabia.com/perfumes/", raw_url, flags=re.I)
+        old_url = row.get("fragrantica") or ""
+        if raw_url != old_url:
+            if raw_url:
+                row["fragrantica"] = raw_url
+            else:
+                row.pop("fragrantica", None)
+            changes.append("fragrantica: %s -> %s" % (old_url or "(لا شيء)", raw_url or "(حُذف)"))
 
     return changes
 
@@ -789,6 +805,7 @@ function isDirty(p) {
   const d = draft.get(p.id);
   return !!d && (d.name !== p.name || String(d.price) !== String(p.price) ||
                  String(d.compare_at_price) !== String(p.compare_at_price) ||
+                 (d.fragrantica || '') !== (p.fragrantica || '') ||
                  JSON.stringify(d.bundle || []) !== JSON.stringify(p.bundle || []) ||
                  d.visible !== p.visible || !sameAttrs(d.attrs, p.attributes));
 }
@@ -830,6 +847,7 @@ function rowHtml(p) {
   else if (p.visible !== null && p.visible !== undefined) status += ' <span class=tag off>علامة يدوية</span>';
   const attrs = p.attributes && Object.keys(p.attributes).length
     ? ' <span class=tag>' + esc(Object.keys(p.attributes).join(' · ')) + '</span>' : '';
+  const fragTag = d.fragrantica ? ' <span class=tag>Fragrantica</span>' : '';
   // مصغّرة الصف: للحزم كولاج مصغّر من صور المنتجات داخلها
   const memberImgs = (d.bundle || []).map(id => {
     const m = state.products.find(x => String(x.id) === String(id));
@@ -844,7 +862,7 @@ function rowHtml(p) {
     (d.shown ? '' : ' hidden-row') + '">' +
     '<td>' + thumb + '</td>' +
     '<td class=name-cell><span class=name-text>' + esc(d.name) + '</span>' +
-      '<div class=id>' + esc(p.id) + (p.sku ? ' · ' + esc(p.sku) : '') + '</div>' + attrs + '</td>' +
+      '<div class=id>' + esc(p.id) + (p.sku ? ' · ' + esc(p.sku) : '') + '</div>' + attrs + fragTag + '</td>' +
     '<td class=brand>' + esc(p.brand) + '</td>' +
     '<td class=price-cell>' + (price === '' ? '<span class=muted>—</span>' : esc(price)) + '</td>' +
     '<td>' + status + '</td>' +
@@ -891,6 +909,9 @@ function attrsHtml(p) {
         '<div class=attr><span class=attr-lab>السعر الأصلي ₪ (قبل الخصم — اتركه فارغاً إن لا يوجد)</span>' +
           '<input type=text class=price data-f=compare_at_price value="' +
           esc(d.compare_at_price === null || d.compare_at_price === undefined ? '' : d.compare_at_price) + '"></div>' +
+        '<div class=attr><span class=attr-lab>رابط Fragrantica (اختياري)</span>' +
+          '<input type=url dir=ltr class=name data-f=fragrantica value="' + esc(d.fragrantica || '') +
+          '" placeholder="https://www.fragranticarabia.com/perfumes/..."></div>' +
         '<div class=attr-head>الحزمة — اختر منتجات ليُعرض هذا المنتج كحزمة بسعر واحد (اختياري)</div>' +
         '<div class=bmembers>' + ((d.bundle || []).map(id => {
           const m = state.products.find(x => String(x.id) === String(id));
@@ -1000,6 +1021,7 @@ function render() {
 function editOf(p) {
   if (draft.has(p.id)) return draft.get(p.id);
   return {id: p.id, name: p.name, price: p.price, compare_at_price: p.compare_at_price,
+          fragrantica: p.fragrantica || '',
           bundle: (p.bundle || []).slice(), visible: p.visible,
           shown: p.shown, sold_out: p.sold_out,
           attrs: Object.entries(p.attributes || {}).map(e => ({k: e[0], v: String(e[1] == null ? '' : e[1])}))};
@@ -1055,7 +1077,12 @@ document.addEventListener('input', ev => {
   // own state changes.
   const dirty = isDirty(p);
   tr.classList.toggle('dirty', dirty);
-  tr.querySelector('button[data-act=save]').disabled = !dirty;
+  const mainRow = document.querySelector('tr.main-row[data-id="' + p.id + '"]');
+  if (mainRow) {
+    mainRow.classList.toggle('dirty', dirty);
+    const saveBtn = mainRow.querySelector('button[data-act=save]');
+    if (saveBtn) saveBtn.disabled = !dirty;
+  }
   tally();
 });
 
@@ -1153,7 +1180,8 @@ $('#saveall').addEventListener('click', () => commit(state.products.filter(isDir
 
 async function commit(edits) {
   const body = edits.map(e => ({id: e.id, name: e.name, price: e.price,
-    compare_at_price: e.compare_at_price, bundle: e.bundle, visible: e.visible,
+    compare_at_price: e.compare_at_price, fragrantica: e.fragrantica,
+    bundle: e.bundle, visible: e.visible,
     attributes: Object.fromEntries((e.attrs || [])
       .filter(pair => pair.k.trim())
       .map(pair => [pair.k.trim(), pair.v.trim()]))}));
@@ -1174,6 +1202,7 @@ async function commit(edits) {
       if (e.name !== undefined) p.name = e.name;
       if (e.price !== undefined) p.price = e.price;
       if (e.compare_at_price !== undefined) p.compare_at_price = e.compare_at_price;
+      if (e.fragrantica !== undefined) p.fragrantica = e.fragrantica;
       if (e.bundle !== undefined) p.bundle = e.bundle;
       if (e.compare_at_price !== undefined) p.compare_at_price = e.compare_at_price;
       if ('visible' in e) { p.visible = e.visible; p.shown = e.visible === null ? !p.sold_out || state.counts.show_out_of_stock : !!e.visible; }

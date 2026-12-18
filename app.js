@@ -643,6 +643,17 @@
   // معرّف المنتج المعروض حالياً في النافذة (أو null).
   let openProductId = null;
 
+  const safeFragranticaUrl = (u) => {
+    const s = String(u || '').trim();
+    if (/^https:\/\/(www\.)?fragranticarabia\.com\/perfumes?\/[^\s"'<>]+$/i.test(s)) {
+      return s.replace(/^https:\/\/(www\.)?fragranticarabia\.com\/perfumes?\//i, 'https://www.fragranticarabia.com/perfumes/');
+    }
+    if (/^https:\/\/(www\.)?fragrantica\.com\/perfumes?\/[^\s"'<>]+$/i.test(s)) {
+      return s.replace(/^https:\/\/(www\.)?fragrantica\.com\/perfumes?\//i, 'https://www.fragranticarabia.com/perfumes/');
+    }
+    return '';
+  };
+
   function openModal(id, push = true) {
     const p = DATA.products.find((x) => x.id === Number(id));
     if (!p) return;
@@ -653,9 +664,15 @@
       .map((k) => `<tr><th>${esc(label(k))}</th><td>${esc(attrDisplay(p, k))}</td></tr>`).join('');
     const meta = DATA.meta || {};
     const waDigits = meta.whatsapp ? String(meta.whatsapp).replace(/\D/g, '') : '';
+    const fragUrl = safeFragranticaUrl(p.fragrantica);
     const subActions = [];
     if (waDigits) subActions.push(`<a class="modal-sub-btn wa" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(`مرحباً، أستفسر عن: ${p.name}`)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
     subActions.push(`<button type="button" class="modal-sub-btn" data-share-url>نسخ رابط المنتج</button>`);
+    const fragBtn = fragUrl
+      ? `<a class="modal-sub-btn frag" href="${esc(fragUrl)}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          عرض العطر على Fragrantica
+        </a>` : '';
     const descClean = String(p.description || '').replace(/\s+:/g, ':');
 
     $('#modal-body').innerHTML = `<div class="modal-grid">
@@ -690,6 +707,7 @@
           <button class="btn wide" type="button" data-add="${p.id}" ${soldOut(p) ? 'disabled' : ''}>
             ${soldOut(p) ? 'نفدت الكمية' : 'أضف إلى السلة'}</button>
           <div class="modal-sub-actions">${subActions.join('')}</div>
+          ${fragBtn}
         </div>
       </div>
     </div>`;
