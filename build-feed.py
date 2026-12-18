@@ -7,7 +7,7 @@ into Commerce Manager -> Catalogue -> Data sources -> Scheduled feed, and that
 catalogue is then connected to the WhatsApp Business number.
 
 Run:  python build-feed.py                                 (feed.xml + feed.csv)
-      python build-feed.py --base https://catalog.perfumespalace.store/
+      python build-feed.py --base https://perfumespalace.store/
       python build-feed.py --out feed --check              (also HEAD-check image URLs)
       python build-feed.py --no-gpc                        (drop google_product_category)
       python build-feed.py --sets                          (also write sets.json)
