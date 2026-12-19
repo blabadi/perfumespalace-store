@@ -5419,6 +5419,34 @@
       "categories": [
         "للجنسين"
       ]
+    },
+    {
+      "id": 3580,
+      "sku": "PP-3580",
+      "name": "Shadow – Les Extraits Absolus شادو فرينش أفينيو",
+      "brand": "French Avenue",
+      "category": "للجنسين",
+      "price": 120.0,
+      "compare_at_price": 190.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-20",
+      "images": [
+        "images/2026/12/3580-french-avenue-shadow.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "50 مل"
+      },
+      "tags": [
+        "French Avenue",
+        "Les Extraits Absolus"
+      ],
+      "description": "عطر Shadow من مجموعة Les Extraits Absolus لدار French Avenue — إكسترايت دو بارفام 50 مل للجنسين، بديل فاخر لعطر لوي فيتون أومبري نوماد بنفحات التوت الأحمر والزعفران والورد والعود الدخاني والعنبر الخشبي. مشابه لـ: Louis Vuitton Ombre Nomade",
+      "categories": [
+        "للجنسين"
+      ]
     }
   ]
 }
