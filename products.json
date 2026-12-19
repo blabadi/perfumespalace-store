@@ -465,7 +465,8 @@
       },
       "tags": [],
       "description": "بديل الثير من ديمارلي إكسترا دي بارفان 150 مل — إصدار محدود مشابه ل : Parfums de Marly Althair",
-      "categories": []
+      "categories": [],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Fragrance-World/Liquid-Brun-94713.html"
     },
     {
       "id": 3521,
@@ -1116,7 +1117,8 @@
       "description": "بديل هالفيتي من بنهاليچونز مشابه ل : Penhaligon's Halfeti",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/The-Woods-Collection/Essence-87877.html"
     },
     {
       "id": 3291,
@@ -1502,7 +1504,8 @@
       "description": "بديل جرين ايرش تويد مشابه ل : Creed Green Irish Tweed",
       "categories": [
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Al-Haramain-Perfumes/Amber-Oud-Carbon-Edition-73207.html"
     },
     {
       "id": 3147,
@@ -1949,7 +1952,8 @@
       "categories": [
         "تقسيمات و عينات",
         "للجنسين"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Reine-de-Saba/Secret-de-Musc-91538.html"
     },
     {
       "id": 3020,
@@ -2615,7 +2619,8 @@
       "description": "بديل لافاييت ستريت من بوند نو 9 مشابه ل : Bond No 9 Lafayette Street",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Dumont/Nitro-Pour-Homme-73020.html"
     },
     {
       "id": 2882,
@@ -3202,7 +3207,8 @@
       "description": "بديل ليل ساطع (لومينوس نايت) دولتشي غابانا ذا ون مشابه ل : Dolce & Gabbana The One Luminous Night",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Fragrance-World/Lumiere-Garcon-94712.html"
     },
     {
       "id": 2785,
@@ -3647,7 +3653,8 @@
       "description": "نايترو احمر بديل انفكتس مشابه ل : Paco Rabanne Invictus",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Dumont/Nitro-Red-73023.html"
     },
     {
       "id": 2677,
@@ -3672,7 +3679,8 @@
       "description": "بديل انجل شير مشابه ل : Kilian Angels' Share",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Fragrance-World/Royal-Blend-94022.html"
     },
     {
       "id": 2676,
@@ -3774,7 +3782,8 @@
       "description": "بديل ديمارلي غرينلي مشابه ل : Parfums de Marly Greenley",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Fragrance-World/Aether-94702.html"
     },
     {
       "id": 2662,
@@ -3799,7 +3808,8 @@
       "description": "بديل لايتون من ديمارلي مشابه ل : Parfums de Marly Layton",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/The-Woods-Collection/Dusk-63711.html"
     },
     {
       "id": 2656,
@@ -3850,7 +3860,8 @@
       "description": "بديل روز اند كوير من فريدريك مال مشابه ل : Frederic Malle Rose & Cuir",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Paris-Corner/Emir-Identity-Rose-Leather-89771.html"
     },
     {
       "id": 2586,
@@ -3926,7 +3937,8 @@
       "description": "",
       "categories": [
         "نسائي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Afnan/Supremacy-Tapis-Rouge-92429.html"
     },
     {
       "id": 2579,
@@ -4106,7 +4118,8 @@
       "description": "بديل شيم من نيشان مشابه ل : Nishane Shem",
       "categories": [
         "رجالي"
-      ]
+      ],
+      "fragrantica": "https://www.fragranticarabia.com/perfumes/Fragrance-World/Sultry-Woods-94705.html"
     },
     {
       "id": 2561,
@@ -5378,6 +5391,34 @@
         "رجالي"
       ],
       "fragrantica": "https://www.fragranticarabia.com/perfumes/Afnan/9pm-65414.html"
+    },
+    {
+      "id": 3579,
+      "sku": "PP-3579",
+      "name": "Reef 33 ريف 33",
+      "brand": "Reef Perfumes",
+      "category": "للجنسين",
+      "price": 160.0,
+      "compare_at_price": 200.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-19",
+      "images": [
+        "images/2026/12/3579-reef-33.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "نيش",
+        "الحجم": "علبة اصلية كاملة (100 مل)"
+      },
+      "tags": [
+        "Reef",
+        "ريف"
+      ],
+      "description": "عطر ريف 33 من دار ريف للعطور (Reef Perfumes) — أو دو بارفام 100 مل للجنسين بتركيبة شرقية خشبية أصلية فاخرة:\n• المقدمة: الزعفران\n• القلب: إكليل الجبل (الروزماري)\n• القاعدة: العود",
+      "categories": [
+        "للجنسين"
+      ]
     }
   ]
 }
