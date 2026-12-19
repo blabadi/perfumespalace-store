@@ -5447,6 +5447,34 @@
       "categories": [
         "للجنسين"
       ]
+    },
+    {
+      "id": 3581,
+      "sku": "PP-3581",
+      "name": "Nexa Musée نيكسا موزي",
+      "brand": "Rue Broca",
+      "category": "نسائي",
+      "price": 90.0,
+      "compare_at_price": 120.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-20",
+      "images": [
+        "images/2026/12/3581-rue-broca-nexa-musee.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "علبة اصلية كاملة (100 مل)"
+      },
+      "tags": [
+        "Rue Broca",
+        "Nexa Musee"
+      ],
+      "description": "عطر Nexa Musée من Rue Broca — أو دو بارفام 100 مل للنساء، بديل برادا بارادوكس بنفحات الكمثرى واليوسفي والبرغموت وزهر البرتقال والياسمين والفانيليا والمسك. مشابه لـ: Prada Paradoxe",
+      "categories": [
+        "نسائي"
+      ]
     }
   ]
 }

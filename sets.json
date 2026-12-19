@@ -229,6 +229,29 @@
       }
     },
     {
+      "name": "Rue Broca",
+      "retailer_id": "set_rue_broca",
+      "filter": {
+        "brand": {
+          "eq": "Rue Broca"
+        }
+      },
+      "items": 6,
+      "ids": [
+        "3470",
+        "2860",
+        "2785",
+        "2586",
+        "2584",
+        "3581"
+      ],
+      "metadata": {
+        "description": "Rue Broca — 6 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Rue+Broca",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3470-hooked-intensely-alt.jpg"
+      }
+    },
+    {
       "name": "لطافة Lattafa",
       "retailer_id": "set_lattafa",
       "filter": {
@@ -293,28 +316,6 @@
         "description": "Creed — 5 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Creed",
         "cover_image_url": "https://www.perfumespalace.store/images/2025/08/GIT-4821CR.jpg"
-      }
-    },
-    {
-      "name": "Rue Broca",
-      "retailer_id": "set_rue_broca",
-      "filter": {
-        "brand": {
-          "eq": "Rue Broca"
-        }
-      },
-      "items": 5,
-      "ids": [
-        "3470",
-        "2860",
-        "2785",
-        "2586",
-        "2584"
-      ],
-      "metadata": {
-        "description": "Rue Broca — 5 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Rue+Broca",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3470-hooked-intensely-alt.jpg"
       }
     },
     {
