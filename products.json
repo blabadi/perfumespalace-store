@@ -5476,6 +5476,32 @@
       "categories": [
         "نسائي"
       ]
+    },
+    {
+      "id": 900023,
+      "name": "مجموعة الشتاء 2026 French Avenue",
+      "brand": "حزمة",
+      "price": 440.0,
+      "compare_at_price": null,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-20",
+      "images": [
+        "images/2026/11/3465-obsidian-french-avenue-alt.jpg",
+        "images/2026/08/parfum-nabatieh-french-avenue.jpg",
+        "images/2026/11/3523-liquid-brun-limited-edit-alt.jpg",
+        "images/2026/11/900003-royal-blend-sequoia-alt.jpg"
+      ],
+      "description": "حزمة تضم 4 منتجات أصلية بسعر واحد",
+      "attributes": {},
+      "visible": true,
+      "bundle": [
+        "3465",
+        "3564",
+        "3523",
+        "900003"
+      ]
     }
   ]
 }

@@ -65,7 +65,7 @@
           "eq": "حزمة"
         }
       },
-      "items": 18,
+      "items": 19,
       "ids": [
         "900005",
         "900006",
@@ -84,10 +84,11 @@
         "900019",
         "900020",
         "900021",
-        "900022"
+        "900022",
+        "900023"
       ],
       "metadata": {
-        "description": "حزمة — 18 منتج",
+        "description": "حزمة — 19 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=%D8%AD%D8%B2%D9%85%D8%A9",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3511-af-alt-2.jpg"
       }
