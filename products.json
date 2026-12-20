@@ -5479,9 +5479,9 @@
     },
     {
       "id": 900023,
-      "name": "مجموعة الشتاء 2026 French Avenue",
+      "name": "مجموعة الشتاء 2026/2027 French Avenue",
       "brand": "حزمة",
-      "price": 440.0,
+      "price": 450.0,
       "compare_at_price": null,
       "rating": 0.0,
       "reviews": 0,
@@ -5495,7 +5495,6 @@
       ],
       "description": "حزمة تضم 4 منتجات أصلية بسعر واحد",
       "attributes": {},
-      "visible": true,
       "bundle": [
         "3465",
         "3564",
