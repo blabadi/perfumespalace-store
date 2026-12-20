@@ -21,10 +21,10 @@
   --radius: 14px;
   --radius-sm: 9px;
   --maxw: 1320px;
-  --font: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
-  --serif: "Amiri", "Traditional Arabic", "Iowan Old Style", Georgia, serif;
+  --font: "Plus Jakarta Sans", "Tajawal", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --serif: "Plus Jakarta Sans", "Tajawal", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
   /* خط الشعار: هندسي خفيف بحروف متباعدة، قريب من خط صورة الشعار. */
-  --logo-font: "Jost", "Century Gothic", "Futura", "Questrial", "Cairo", sans-serif;
+  --logo-font: "Jost", "Century Gothic", "Futura", "Questrial", "Tajawal", sans-serif;
 }
 
 [data-theme="dark"] {
@@ -253,7 +253,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 @keyframes tick { from { width: 10px; opacity: .35; } to { width: 26px; opacity: 1; } }
 
-.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.3; margin: 0 0 12px; }
+.hero h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 3.8vw, 44px); line-height: 1.3; margin: 0 0 12px; }
 .h1-main { display: block; max-width: 24ch; }
 /* الكلمة الدوّارة مشتقة من meta.tagline — كل كلمة تظهر في دورها */
 .h1-rot { display: grid; margin-top: 4px; color: var(--gold); font-size: clamp(19px, 2.6vw, 29px); line-height: 1.5; }
@@ -287,7 +287,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .hero-stats > div:last-child { padding-inline-end: 0; }
 .hero-stats dt { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
-.hero-stats dd { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.25; }
+.hero-stats dd { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.25; }
 
 /* شريط الصور: صورة منتج حقيقية لكل شريحة، وتكبير بطيء (Ken Burns).
    الصور لا تتحرك مع المؤشر إطلاقاً: أي transform على .hero-art + transition + animation
@@ -637,7 +637,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   background: var(--accent-soft); color: var(--accent); flex: none;
 }
 .title {
-  font-family: var(--serif); font-size: 18px; line-height: 1.45; margin: 0; font-weight: 700;
+  font-family: var(--serif); font-size: 16px; line-height: 1.45; margin: 0; font-weight: 700;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .list-view .title { -webkit-line-clamp: unset; }
@@ -742,7 +742,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .detail { padding: 28px 28px 26px; display: flex; flex-direction: column; }
 .detail .brand { margin-bottom: 4px; }
-.detail h2#modal-title { font-family: var(--serif); font-size: 28px; line-height: 1.35; margin: 0 0 10px; font-weight: 700; }
+.detail h2#modal-title { font-family: var(--serif); font-size: 25px; line-height: 1.35; margin: 0 0 10px; font-weight: 700; }
 .detail .desc { display: block; color: var(--ink-2); margin: 0 0 18px; }
 .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 20px; }
 .spec-table th, .spec-table td { text-align: start; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
