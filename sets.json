@@ -207,6 +207,30 @@
       }
     },
     {
+      "name": "لطافة Lattafa",
+      "retailer_id": "set_lattafa",
+      "filter": {
+        "brand": {
+          "eq": "لطافة Lattafa"
+        }
+      },
+      "items": 7,
+      "ids": [
+        "3535",
+        "2966",
+        "2808",
+        "2682",
+        "2656",
+        "2555",
+        "3582"
+      ],
+      "metadata": {
+        "description": "لطافة Lattafa — 7 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=%D9%84%D8%B7%D8%A7%D9%81%D8%A9+Lattafa",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/08/Khamrah-Dukhan-1_a62cb1af-0737-4709-86c2-f275a5f5b023.png"
+      }
+    },
+    {
       "name": "Masion Asrar",
       "retailer_id": "set_masion_asrar",
       "filter": {
@@ -250,29 +274,6 @@
         "description": "Rue Broca — 6 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Rue+Broca",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3470-hooked-intensely-alt.jpg"
-      }
-    },
-    {
-      "name": "لطافة Lattafa",
-      "retailer_id": "set_lattafa",
-      "filter": {
-        "brand": {
-          "eq": "لطافة Lattafa"
-        }
-      },
-      "items": 6,
-      "ids": [
-        "3535",
-        "2966",
-        "2808",
-        "2682",
-        "2656",
-        "2555"
-      ],
-      "metadata": {
-        "description": "لطافة Lattafa — 6 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=%D9%84%D8%B7%D8%A7%D9%81%D8%A9+Lattafa",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/08/Khamrah-Dukhan-1_a62cb1af-0737-4709-86c2-f275a5f5b023.png"
       }
     },
     {

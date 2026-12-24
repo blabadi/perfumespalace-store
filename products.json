@@ -5501,6 +5501,34 @@
         "3523",
         "900003"
       ]
+    },
+    {
+      "id": 3582,
+      "sku": "PP-3582",
+      "name": "Asad Bourbon أسد بوربون",
+      "brand": "لطافة Lattafa",
+      "category": "رجالي",
+      "price": 80.0,
+      "compare_at_price": 100.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-24",
+      "images": [
+        "images/2026/12/3582-lattafa-asad-bourbon.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "علبة اصلية كاملة (100 مل)"
+      },
+      "tags": [
+        "Lattafa",
+        "Asad"
+      ],
+      "description": "عطر Asad Bourbon من لطافة — أو دو بارفام 100 مل للرجال، بديل أزارو ذا موست وانتد بارفام بنفحات الفلفل الوردي واللافندر والخوخ، مع قلب دافئ من الكاكاو وجوزة الطيب، وقاعدة غنية من فانيليا البوربون والعنبر ونجيل الهند. مشابه لـ: Azzaro The Most Wanted Parfum",
+      "categories": [
+        "رجالي"
+      ]
     }
   ]
 }
