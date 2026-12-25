@@ -5529,6 +5529,34 @@
       "categories": [
         "رجالي"
       ]
+    },
+    {
+      "id": 3583,
+      "sku": "PP-3583",
+      "name": "Oud Madness عود مادنس",
+      "brand": "Fragrance world",
+      "category": "للجنسين",
+      "price": 70.0,
+      "compare_at_price": 90.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-25",
+      "images": [
+        "images/2026/12/3583-fragrance-world-oud-madness.jpg"
+      ],
+      "attributes": {
+        "التصنيف": "بدائل",
+        "الحجم": "50 مل"
+      },
+      "tags": [
+        "Fragrance World",
+        "Oud Maracuja"
+      ],
+      "description": "عطر Oud Madness من Fragrance World — أو دو بارفام 50 مل للجنسين، بديل عود ماراكويا من ميزون كريفيلي بنفحات فاكهة الباشن فروت (الماراكويا) والزعفران والورد التركي مع قلب غني من العود والباتشولي وقاعدة جلدية دافئة من العنبر والفانيليا. مشابه لـ: Maison Crivelli Oud Maracujá",
+      "categories": [
+        "للجنسين"
+      ]
     }
   ]
 }

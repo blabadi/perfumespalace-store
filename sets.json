@@ -123,6 +123,35 @@
       }
     },
     {
+      "name": "Fragrance world",
+      "retailer_id": "set_fragrance_world",
+      "filter": {
+        "brand": {
+          "eq": "Fragrance world"
+        }
+      },
+      "items": 12,
+      "ids": [
+        "3513",
+        "3199",
+        "3164",
+        "3012",
+        "3011",
+        "3010",
+        "2764",
+        "2573",
+        "2571",
+        "2568",
+        "2563",
+        "3583"
+      ],
+      "metadata": {
+        "description": "Fragrance world — 12 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Fragrance+world",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3513-colosseum-alt.jpg"
+      }
+    },
+    {
       "name": "Paris Corner",
       "retailer_id": "set_paris_corner",
       "filter": {
@@ -149,34 +178,6 @@
         "description": "Paris Corner — 12 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Paris+Corner",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/2959-prodigy-eau-de-parfum-alt.jpg"
-      }
-    },
-    {
-      "name": "Fragrance world",
-      "retailer_id": "set_fragrance_world",
-      "filter": {
-        "brand": {
-          "eq": "Fragrance world"
-        }
-      },
-      "items": 11,
-      "ids": [
-        "3513",
-        "3199",
-        "3164",
-        "3012",
-        "3011",
-        "3010",
-        "2764",
-        "2573",
-        "2571",
-        "2568",
-        "2563"
-      ],
-      "metadata": {
-        "description": "Fragrance world — 11 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Fragrance+world",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3513-colosseum-alt.jpg"
       }
     },
     {
