@@ -98,6 +98,15 @@ def image_urls(product, base):
     return urls[:MAX_IMAGES]
 
 
+def product_rel_url(product):
+    pid = str(product.get("id", "")).strip()
+    is_b = bool(product.get("bundle"))
+    s = re.sub(r"[^a-z0-9]+", "-", str(product.get("name") or "").lower()).strip("-")
+    s = re.sub(r"-{2,}", "-", s)[:64].strip("-") or ("bundle" if is_b else "perfume")
+    slug_id = s if (s.endswith("-" + pid) or s == pid) else ("%s-%s" % (s, pid))
+    return "p/%s/" % slug_id
+
+
 def row_for(product, base, currency, with_gpc=True):
     """The feed fields for one product, or None when Meta cannot accept it."""
     price = product.get("price")
@@ -116,7 +125,7 @@ def row_for(product, base, currency, with_gpc=True):
         "availability": "out of stock" if product.get("stock") == 0 else "in stock",
         "condition": "new",
         "price": money(was_price if on_sale else price, currency),
-        "link": "%s#p=%s" % (base, product.get("id")),
+        "link": "%s%s" % (base, product_rel_url(product)),
         "image_link": images[0],
         "brand": text(canonical_brand(product.get("brand")), MAX_TITLE),
     }

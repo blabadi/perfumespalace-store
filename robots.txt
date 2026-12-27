@@ -1,0 +1,55 @@
+# Perfumes Palace (قصر العطور — فلسطين)
+# Explicitly welcoming traditional search engines and AI search assistants.
+
+User-agent: *
+Allow: /
+Disallow: /proposals/
+Disallow: /alternative-pictures/
+Disallow: /*.py$
+Disallow: /*.cmd$
+Disallow: /*.bak$
+
+# OpenAI / ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google, Bing, Apple, Meta
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+Sitemap: https://www.perfumespalace.store/sitemap.xml

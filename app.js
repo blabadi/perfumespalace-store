@@ -636,6 +636,21 @@
     return Number.isInteger(id) && id > 0 ? id : null;
   }
 
+  const DEFAULT_TITLE = document.title;
+
+  function productSlug(p) {
+    const pid = String(p.id || '').trim();
+    const isB = isBundle(p);
+    let s = String(p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64).replace(/-+$/g, '');
+    if (!s) s = isB ? 'bundle' : 'perfume';
+    if (s.endsWith('-' + pid) || s === pid) return s;
+    return `${s}-${pid}`;
+  }
+
+  function productPagePath(p) {
+    return `/p/${productSlug(p)}/`;
+  }
+
   function storeName() {
     return (DATA && DATA.meta && DATA.meta.store) || 'قصر العطور';
   }
@@ -668,6 +683,7 @@
     const subActions = [];
     if (waDigits) subActions.push(`<a class="modal-sub-btn wa" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(`مرحباً، أستفسر عن: ${p.name}`)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
     subActions.push(`<button type="button" class="modal-sub-btn" data-share-url>نسخ رابط المنتج</button>`);
+    subActions.push(`<a class="modal-sub-btn" href="${esc(productPagePath(p))}">صفحة المنتج</a>`);
     const fragBtn = fragUrl
       ? `<a class="modal-sub-btn frag" href="${esc(fragUrl)}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
@@ -758,6 +774,7 @@
     const bundleSub = [];
     if (wa) bundleSub.push(`<a class="modal-sub-btn wa" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(`مرحباً، أستفسر عن حزمة: ${p.name}`)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`);
     bundleSub.push(`<button type="button" class="modal-sub-btn" data-share-url>نسخ رابط الحزمة</button>`);
+    bundleSub.push(`<a class="modal-sub-btn" href="${esc(productPagePath(p))}">صفحة الحزمة</a>`);
 
     $('#modal-body').innerHTML = `<div class="modal-grid">
       <div class="gallery">
@@ -802,7 +819,7 @@
     openProductId = null;
     lockScroll();
     if (wasOpen && !fromPop) {
-      document.title = `${storeName()} — الكتالوج`;
+      document.title = DEFAULT_TITLE;
       // الرجوع بخطوة واحدة كي يستهلك سجل الرجوع الذي أنشأه فتح النافذة.
       if (pFromHash() != null) history.back();
     }
@@ -1420,9 +1437,12 @@
   }
 
   function copyProductLink() {
-    // رابط نظيف للمنتج فقط: الصفحة + p=<id> بلا فلاتر.
-    const base = location.href.split('#')[0];
-    const url = openProductId ? `${base}#p=${openProductId}` : base;
+    // رابط صفحة المنتج الثابتة ليظهر اسم المنتج وصورته وسعره في معاينات واتساب ومواقع التواصل.
+    const base = location.origin && location.origin !== 'null'
+      ? location.origin
+      : location.href.split('#')[0].replace(/\/$/, '');
+    const p = openProductId ? BY_ID.get(String(openProductId)) : null;
+    const url = p ? `${base}${productPagePath(p)}` : location.href.split('#')[0];
     const done = () => toast('تم نسخ رابط المنتج');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done, () => { if (legacyCopy(url)) done(); });
@@ -2237,9 +2257,11 @@
     saveCart();
     BY_ID = new Map(DATA.products.map((x) => [String(x.id), x]));
 
-    // اسم المتجر يبقى موصولاً بالبيانات: عنوان الصفحة + الوصف الصوتي للشعار.
+    // اسم المتجر يبقى موصولاً بالبيانات، مع الحفاظ على عنوان SEO المحسّن في index.html.
     const storeName = meta.store || 'قصر العطور';
-    document.title = `${storeName} — الكتالوج`;
+    if (!DEFAULT_TITLE || DEFAULT_TITLE === `${storeName} — الكتالوج`) {
+      document.title = `${storeName} — عطور أصلية في فلسطين | Perfumes Palace`;
+    }
     $$('.logo').forEach((el) => el.setAttribute('aria-label', `${storeName} — Perfumes Palace`));
     $('#updated').textContent = new Date(meta.updated || Date.now())
       .toLocaleDateString(locale(), { month: 'long', day: 'numeric', year: 'numeric' });

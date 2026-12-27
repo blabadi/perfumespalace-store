@@ -1,6 +1,6 @@
 {
   "catalog_feed": "https://www.perfumespalace.store/feed.xml",
-  "generated_from": "قصر العطور (2026-11-14)",
+  "generated_from": "قصر العطور (2026-12-25)",
   "note": "Rule-based Meta product sets. Push with: python create-sets.py --apply",
   "sets": [
     {

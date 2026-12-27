@@ -45,11 +45,17 @@ from visibility import BULK_KEY, FLAG, is_visible, sold_out, truthy, why_hidden
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = "products.json"
 FEED_SCRIPT = "build-feed.py"
+SEO_SCRIPT = "build-seo.py"
 BACKUP = "products.json.bak"
 SETS = "sets.json"
 FEED_XML = "feed.xml"
 # the only files the publish button is allowed to commit
-PUBLISH_PATHS = [SRC, FEED_XML, "feed.csv", SETS, "sale-theme.json"]
+PUBLISH_PATHS = [
+    SRC, FEED_XML, "feed.csv", SETS, "sale-theme.json",
+    "index.html", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html",
+    "p", "brand", "palestine", "alternatives", "niche", "designer",
+    "decants", "bundles", "men", "women", "unisex", "faq",
+]
 DEFAULT_PORT = 8123
 
 # ثيم حملة التخفيضات: ملف صغير تقرأه الصفحة العامة، وتكتبه صفحة التحرير هنا.
@@ -87,13 +93,20 @@ def write_json(data):
 
 
 def rebuild_feed():
-    """build-feed.py --sets, so the Meta files can never disagree with products.json."""
+    """build-feed.py --sets + build-seo.py, so Meta feeds and SEO/AI pages always match products.json."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     done = subprocess.run([sys.executable, FEED_SCRIPT, "--sets"], cwd=HERE, env=env,
                           capture_output=True, text=True, encoding="utf-8")
     if done.returncode != 0:
         raise RuntimeError((done.stderr or done.stdout or "build-feed.py failed").strip())
-    return (done.stdout or "").strip()
+    out = (done.stdout or "").strip()
+    if os.path.exists(path(SEO_SCRIPT)):
+        seo = subprocess.run([sys.executable, SEO_SCRIPT], cwd=HERE, env=env,
+                             capture_output=True, text=True, encoding="utf-8")
+        if seo.returncode != 0:
+            raise RuntimeError((seo.stderr or seo.stdout or "build-seo.py failed").strip())
+        out = (out + "\n" + (seo.stdout or "").strip()).strip()
+    return out
 
 
 def read_sale_theme():

@@ -1,0 +1,28 @@
+{
+  "name": "قصر العطور — Perfumes Palace Palestine",
+  "short_name": "قصر العطور",
+  "description": "متجر قصر العطور للعطور الأصلية في فلسطين — عطور نيش وديزاينر وبدائل وتقسيمات وحزم بأسعار الشيكل مع التوصيل للضفة والقدس وأراضي 48.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1f4e3d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

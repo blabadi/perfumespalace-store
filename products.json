@@ -1,12 +1,19 @@
 {
   "meta": {
     "store": "قصر العطور",
+    "store_en": "Perfumes Palace",
     "tagline": "عطور أصلية من وكالاتها المعتمدة — نيش وديزاينر وبدائل، وتقسيمات متوفرة.",
     "currency": "ILS",
     "locale": "ar-EG-u-nu-latn",
-    "updated": "2026-11-14",
-    "source": "https://perfumespalace.store",
-    "whatsapp": "+972566008917"
+    "updated": "2026-12-25",
+    "source": "https://www.perfumespalace.store",
+    "whatsapp": "+972566008917",
+    "country": "PS",
+    "delivery_ar": "التوصيل متاح للضفة الغربية والقدس وأراضي 48 مع الدفع عند الاستلام",
+    "delivery_en": "Delivery across Palestine (West Bank, Jerusalem, and 48/Interior) with Cash on Delivery",
+    "sameAs": [
+      "https://www.tiktok.com/@perfumespalace.store"
+    ]
   },
   "products": [
     {
