@@ -1,25 +1,29 @@
 /* ============ tokens ============ */
 :root {
   --gutter: 24px;
-  --bg: #f6f4f0;
+  --bg: #f7f4ee;
   --surface: #ffffff;
-  --surface-2: #fbfaf8;
-  --ink: #1b1a17;
-  --ink-2: #55524c;
-  --ink-3: #8b877f;
-  --line: #e3dfd8;
-  --line-2: #eeeae3;
-  --accent: #2f5d46;
-  --accent-soft: #e6efe9;
-  --sale: #b4402f;
-  --sale-soft: #fbe9e6;
-  --gold: #b7873a;
-  /* ذهبي الشعار — درجة أعمق في الوضع الفاتح لتباين أوضح على الخلفية الكريمية */
-  --logo-gold: #9a7412;
-  --shadow: 0 1px 2px rgba(27,26,23,.05), 0 8px 24px -12px rgba(27,26,23,.18);
-  --shadow-lg: 0 24px 60px -24px rgba(27,26,23,.35);
+  --surface-2: #efebe2;
+  --ink: #181613;
+  --ink-2: #57524a;
+  --ink-3: #868075;
+  --line: #e2ddd2;
+  --line-2: #ece8df;
+  --line-gold: rgba(136, 107, 0, .34);
+  --accent: #1f4e3d;
+  --accent-soft: #e5efea;
+  --sale: #9e342a;
+  --sale-soft: #fbeae8;
+  --gold: #d4aa00;
+  /* ذهبي الشعار — درجة أعمق في الوضع الفاتح لتباين أوضح على الخلفية الكريمية (4.61:1) */
+  --logo-gold: #886b00;
+  --gold-soft: #f7f0d4;
+  --decant: #7d5a2b;
+  --decant-soft: #f6efe4;
+  --shadow: 0 1px 2px rgba(24,22,19,.05), 0 10px 26px -14px rgba(24,22,19,.16);
+  --shadow-lg: 0 24px 60px -24px rgba(24,22,19,.32);
   --radius: 14px;
-  --radius-sm: 9px;
+  --radius-sm: 10px;
   --maxw: 1320px;
   --font: "Plus Jakarta Sans", "Tajawal", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
   --serif: "Plus Jakarta Sans", "Tajawal", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
@@ -28,21 +32,26 @@
 }
 
 [data-theme="dark"] {
-  --bg: #14151a;
-  --surface: #1b1d23;
-  --surface-2: #21242b;
-  --ink: #f1efea;
-  --ink-2: #b8b6b0;
-  --ink-3: #9a9ba5;
-  --line: #2c2f37;
-  --line-2: #262931;
-  --accent: #7fc9a4;
-  --accent-soft: #1f2c27;
-  --sale: #ef8b78;
-  --sale-soft: #2c1f1d;
-  --logo-gold: #d9b23b;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.6);
-  --shadow-lg: 0 30px 70px -30px rgba(0,0,0,.8);
+  --bg: #11100e;
+  --surface: #1a1815;
+  --surface-2: #221f1b;
+  --ink: #f4f1ea;
+  --ink-2: #aba59b;
+  --ink-3: #7d776e;
+  --line: #2d2923;
+  --line-2: #25221d;
+  --line-gold: rgba(230, 193, 53, .30);
+  --accent: #6bbf9a;
+  --accent-soft: #182922;
+  --sale: #e88274;
+  --sale-soft: #2d1b19;
+  --gold: #d4aa00;
+  --logo-gold: #e6c135;
+  --gold-soft: #262114;
+  --decant: #d6a96e;
+  --decant-soft: #282117;
+  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 12px 32px -14px rgba(0,0,0,.68);
+  --shadow-lg: 0 30px 70px -28px rgba(0,0,0,.84);
 }
 
 * { box-sizing: border-box; }
@@ -62,7 +71,7 @@ img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; direction: ltr; unicode-bidi: isolate; }
 
-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Arabic script must not be letter-spaced — it breaks the cursive joining. */
 .eyebrow, .brand, .facet-title, .badge { letter-spacing: 0; text-transform: none; }
@@ -89,12 +98,12 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .logo-words { display: grid; gap: 2px; line-height: 1; }
 .logo-name {
   font-family: var(--logo-font); font-weight: 300; font-size: 15px;
-  letter-spacing: .17em; margin-inline-end: -.17em; text-transform: uppercase;
+  letter-spacing: .18em; margin-inline-end: -.18em; text-transform: uppercase;
   color: var(--logo-gold); white-space: nowrap;
 }
 .logo-sub {
   font-family: var(--logo-font); font-weight: 400; font-size: 9px;
-  letter-spacing: .28em; margin-inline-end: -.28em; text-transform: uppercase;
+  letter-spacing: .34em; margin-inline-end: -.34em; text-transform: uppercase;
   color: var(--logo-gold); opacity: .92; white-space: nowrap;
 }
 .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -572,9 +581,9 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s, border-color .22s;
+  transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
 }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--ink) 14%, var(--line)); }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-gold); }
 .card-media { position: relative; aspect-ratio: 1 / 1; background: var(--line-2); overflow: hidden; }
 /* في الوضع الداكن نؤطّر صور الاستوديو البيضاء بإطار دافئ ناعم بدل حواف بيضاء حادة */
 [data-theme="dark"] .card-media {
@@ -649,7 +658,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 7px;
 }
 .card-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.price { display: flex; align-items: baseline; gap: 8px; }
+.price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
 .price .now { font-size: 17px; font-weight: 700; }
 .price .was { font-size: 13px; color: var(--ink-3); text-decoration: line-through; }
 .price .now.on-request { font-size: 14px; font-weight: 600; color: var(--ink-2); }
@@ -963,51 +972,75 @@ button.text-link { background: none; border: 0; padding: 0; font: inherit; curso
 }
 
 
-/* ============ ثيم حملة التخفيضات (الوميض) ============
-   يُفعَّل من sale-theme.json عبر صفحة التحرير: html[data-sale-theme="neon"].
+/* ============ ثيم حملة التخفيضات ============
+   يُفعَّل من sale-theme.json عبر صفحة التحرير: html[data-sale-theme="royal"] (أو "neon").
    بلا وسم = الموقع بهيئته العادية تماماً. */
 .sale-strip{
-  --n1:#7b2ff7; --n2:#f107a3;
   position:sticky; top:0; z-index:45;
   display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;
   padding:9px 46px; text-align:center;
-  font-size:13.5px; font-weight:800; color:#fff;
-  background:linear-gradient(90deg,var(--n1),var(--n2));
-  text-shadow:0 0 12px rgba(241,7,163,.6);
+  font-size:13.5px; font-weight:700; color:#f4f1ea;
+  background:#11100e;
+  border-bottom:1px solid rgba(230,193,53,.38);
 }
 .sale-strip .sale-count{
   display:inline-flex; align-items:center; gap:6px;
-  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+  background:rgba(230,193,53,.10); border:1px solid rgba(230,193,53,.32);
   border-radius:999px; padding:2px 13px;
-  font-size:12px; font-weight:700; text-shadow:none; color:#ffd6f0;
+  font-size:12px; font-weight:700; text-shadow:none; color:#e6c135;
   font-variant-numeric:tabular-nums; direction:ltr;
 }
 .sale-strip .sale-link{
   border:0; cursor:pointer; font:inherit; font-size:12.5px; font-weight:800;
-  background:#fff; color:#a1076b; border-radius:999px; padding:4px 15px;
-  text-shadow:none; transition:transform .15s;
+  background:#d4aa00; color:#11100e; border-radius:999px; padding:4px 15px;
+  text-shadow:none; transition:transform .15s, background .15s;
 }
-.sale-strip .sale-link:hover{ transform:translateY(-1px); }
+.sale-strip .sale-link:hover{ transform:translateY(-1px); background:#e6c135; }
 .sale-strip .sale-close{
   position:absolute; inset-inline-end:12px; top:50%; transform:translateY(-50%);
-  border:0; cursor:pointer; background:rgba(255,255,255,.14); color:#fff;
+  border:0; cursor:pointer; background:rgba(244,241,234,.10); color:#f4f1ea;
   width:24px; height:24px; border-radius:50%; font-size:11px; line-height:1;
 }
-.sale-strip .sale-close:hover{ background:rgba(255,255,255,.28); }
+.sale-strip .sale-close:hover{ background:rgba(230,193,53,.24); color:#e6c135; }
 
-/* الوضع الفاتح/الداكن يبقى بيد الزائر أثناء الحملة: الثيم يضيف الأجواء فقط
-   ويقرأ ألوان كل وضع من نفس المتغيرات. */
+/* ثيم عروض القصر الخاصة (Royal Private Sale) — فخامة ذهبية وزمردية متناغمة مع الهوية */
+html[data-sale-theme="royal"] .topbar{ top:var(--sale-h,0px); }
+html[data-sale-theme="royal"] .card.hot-sale,
+html[data-sale-theme="royal"] .card.bundle{
+  border:1px solid var(--line-gold);
+  box-shadow:0 8px 24px -14px rgba(136,107,0,.28);
+}
+html[data-sale-theme="royal"] .card.hot-sale:hover,
+html[data-sale-theme="royal"] .card.bundle:hover{
+  border-color:color-mix(in srgb, var(--gold) 65%, transparent);
+  box-shadow:0 12px 28px -12px rgba(212,170,0,.32);
+}
+html[data-sale-theme="royal"] .card.onsale .badge.sale,
+html[data-sale-theme="royal"] .hero-slide .badge.sale,
+html[data-sale-theme="royal"] .detail .badge.sale{
+  background:var(--sale); color:#fff; font-weight:700;
+}
+html[data-sale-theme="royal"] .price .now{ color:var(--ink); }
+
+/* ثيم الوميض الكلاسيكي (Neon) محفوظ للتوافق الخلفي إن أُعيد تفعيله */
 html[data-sale-theme="neon"]{
   --n1:#7b2ff7; --n2:#f107a3;
 }
+html[data-sale-theme="neon"] .sale-strip{
+  background:linear-gradient(90deg,var(--n1),var(--n2));
+  border-bottom:0; color:#fff;
+  text-shadow:0 0 12px rgba(241,7,163,.6);
+}
+html[data-sale-theme="neon"] .sale-strip .sale-count{
+  background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.22); color:#ffd6f0;
+}
+html[data-sale-theme="neon"] .sale-strip .sale-link{ background:#fff; color:#a1076b; }
 html[data-sale-theme="neon"] body{
   background:
     radial-gradient(90% 50% at 50% -10%, color-mix(in srgb, var(--n1) 14%, transparent), transparent 70%),
     var(--bg);
 }
-/* الشريط ثابت أعلى الشاشة: الشريط يلتصق أولاً والشريط العلوي تحته */
 html[data-sale-theme="neon"] .topbar{ top:var(--sale-h,0px); }
-/* بطاقات العروض القوية (خصم ≥ 25%) والحزم فقط تأخذ التوهّج المميز، كي لا تتشابه كل البطاقات */
 html[data-sale-theme="neon"] .card.hot-sale,
 html[data-sale-theme="neon"] .card.bundle{
   border-color:transparent;
@@ -1202,5 +1235,6 @@ html[data-sale-theme="neon"] .detail .badge.sale{
 
 @media (max-width: 620px) {
   .sale-strip { position: static; padding: 7px 36px 7px 14px; gap: 8px; font-size: 12px; }
+  html[data-sale-theme="royal"] .topbar,
   html[data-sale-theme="neon"] .topbar { top: 0; }
 }
