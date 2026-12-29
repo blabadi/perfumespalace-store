@@ -125,6 +125,39 @@ def json_ld_script(obj):
     return f'<script type="application/ld+json">{raw}</script>'
 
 
+def ga_measurement_id(meta):
+    gid = str((meta or {}).get("ga_id") or "").strip()
+    return gid if re.match(r"^G-[A-Z0-9]+$", gid) else ""
+
+
+def ga_head_snippet(meta):
+    gid = ga_measurement_id(meta)
+    if not gid:
+        return ""
+    return (
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+        f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
+        f"gtag('js',new Date());gtag('config','{gid}');</script>\n"
+    )
+
+
+def ga_static_events_script(meta, extra_js=""):
+    if not ga_measurement_id(meta):
+        return ""
+    parts = [
+        "document.addEventListener('click',function(e){"
+        "var a=e.target&&e.target.closest?e.target.closest('a[href*=\"wa.me/\"]'):null;"
+        "if(!a||typeof gtag!=='function')return;"
+        "var p=a.dataset.gaProduct;"
+        "if(p){try{var d=JSON.parse(p);gtag('event','begin_checkout',{currency:d.currency||'ILS',value:d.price||0,method:'whatsapp',items:[d]});}catch(err){}}"
+        "gtag('event','whatsapp_click',{source:a.dataset.gaSource||'static_page',page_path:location.pathname});"
+        "});"
+    ]
+    if extra_js:
+        parts.append(extra_js)
+    return f'<script>(function(){{{"".join(parts)}}})();</script>\n'
+
+
 def read_base_url():
     cname_path = os.path.join(HERE, "CNAME")
     if os.path.exists(cname_path):
@@ -467,6 +500,7 @@ def render_shell(
     meta,
     active_nav="",
     extra_meta="",
+    extra_ga_js="",
 ):
     wa_digits = re.sub(r"\D+", "", str(meta.get("whatsapp") or ""))
     wa_url = (
@@ -500,12 +534,15 @@ def render_shell(
         for u in (meta.get("sameAs") or []) if isinstance(u, str) and u.startswith("http")
     )
 
+    ga_head = ga_head_snippet(meta)
+    ga_body = ga_static_events_script(meta, extra_ga_js)
+
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+{ga_head}<title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{esc(canonical)}">
@@ -550,7 +587,7 @@ def render_shell(
       {nav_html}
     </nav>
     <div class="topbar-actions" style="margin-inline-start:auto">
-      <a class="wa-btn" href="{esc(wa_url)}" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
+      <a class="wa-btn" href="{esc(wa_url)}" data-ga-source="static_header" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.13 11.9c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.16c-.24.68-1.42 1.3-1.96 1.35-.54.05-1.05.24-3.53-.74-2.98-1.17-4.86-4.22-5.01-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.32.38-.45.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
         <span>واتساب</span>
       </a>
@@ -584,12 +621,12 @@ def render_shell(
       <a href="/women/">عطور نسائية</a>
       <a href="/unisex/">عطور للجنسين</a>
       <a href="/faq/">عن المتجر والأسئلة الشائعة</a>
-      <a href="{esc(wa_url)}" target="_blank" rel="noopener noreferrer">واتساب</a>
+      <a href="{esc(wa_url)}" data-ga-source="static_footer" target="_blank" rel="noopener noreferrer">واتساب</a>
       {same_as_links}
     </nav>
   </div>
 </footer>
-</body>
+{ga_body}</body>
 </html>
 """
 
@@ -824,6 +861,24 @@ def build_product_page(p, products, by_id, alt_map, meta, base, dup_names):
         else f'<p class="prod-desc">{esc(display_name)} متوفر لدى قصر العطور (Perfumes Palace) في فلسطين مع توصيل للضفة الغربية والقدس وأراضي 48.</p>'
     )
 
+    ga_item = {
+        "item_id": str(p.get("sku") or pid),
+        "item_name": display_name,
+        "item_brand": brand_en if has_brand_page else brand_raw,
+        "item_category": cat_txt or cls_txt,
+        "quantity": 1,
+        "currency": (meta.get("currency") or "ILS").upper(),
+    }
+    if p.get("price") is not None:
+        ga_item["price"] = float(p["price"])
+    ga_item_json = json.dumps(ga_item, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    extra_ga_js = (
+        f"if(typeof gtag==='function')gtag('event','view_item',{{"
+        f"currency:{json.dumps(ga_item['currency'])},"
+        f"value:{float(p['price']) if p.get('price') is not None else 0},"
+        f"items:[{ga_item_json}]}});"
+    )
+
     body = f"""{crumb_html}
 <article class="prod-layout">
   <div class="prod-gallery">
@@ -854,7 +909,7 @@ def build_product_page(p, products, by_id, alt_map, meta, base, dup_names):
       <span>توصيل للضفة الغربية والقدس وأراضي 48 (الداخل) · الدفع عند الاستلام · تأكيد الطلب عبر واتساب.</span>
     </div>
     <div class="prod-actions">
-      <a class="s-btn wa" href="{esc(wa_order)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب الآن</a>
+      <a class="s-btn wa" href="{esc(wa_order)}" data-ga-source="product_page" data-ga-product="{esc(ga_item_json)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب الآن</a>
       <a class="s-btn" href="/#p={pid}">فتح في الكتالوج وإضافة للسلة</a>
       {frag_btn}
     </div>
@@ -873,6 +928,7 @@ def build_product_page(p, products, by_id, alt_map, meta, base, dup_names):
         body_html=body,
         meta=meta,
         extra_meta=extra_meta,
+        extra_ga_js=extra_ga_js,
     )
     write_file(rel + "index.html", html_doc)
     return canonical
@@ -1650,8 +1706,9 @@ def update_index_html(products, brand_groups, alt_entries, meta, base, stats):
         ],
     }
 
+    ga_head = ga_head_snippet(meta)
     head_block = f"""<!-- SEO:HEAD:START -->
-<title>{esc(title)}</title>
+{ga_head}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{esc(base)}">

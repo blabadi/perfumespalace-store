@@ -8,6 +8,25 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  // Google Analytics 4 helper (safe if gtag is blocked or absent).
+  const track = (event, params) => {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', event, params);
+    } catch {}
+  };
+  const gaCurrency = () => String((DATA.meta && DATA.meta.currency) || 'ILS').toUpperCase();
+  const gaItem = (p, qty = 1) => {
+    const item = {
+      item_id: String(p.sku || p.id),
+      item_name: String(p.name || ''),
+      item_brand: String(p.brand || ''),
+      item_category: String(p.category || ''),
+      quantity: qty,
+    };
+    if (p.price != null) item.price = Number(p.price);
+    return item;
+  };
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -731,6 +750,11 @@
     $('#modal').hidden = false;
     syncAddButtons();
     lockScroll();
+    track('view_item', {
+      currency: gaCurrency(),
+      value: p.price != null ? Number(p.price) : 0,
+      items: [gaItem(p, 1)],
+    });
 
     // رابط المشاركة: الهاش الحالي بعد إضافة p=<id> (يدخل سجل الرجوع كي يغلقه زر الرجوع).
     if (push) {
@@ -804,6 +828,11 @@
     openProductId = Number(p.id);
     syncAddButtons();
     lockScroll();
+    track('view_item', {
+      currency: gaCurrency(),
+      value: p.price != null ? Number(p.price) : 0,
+      items: [gaItem(p, 1)],
+    });
     if (push) {
       const q = new URLSearchParams(location.hash.replace(/^#/, ''));
       q.set('p', String(p.id));
@@ -867,10 +896,26 @@
   function addToCart(id, delta = 1) {
     const p = DATA.products.find((x) => x.id === Number(id));
     if (!p || soldOut(p)) return;
-    const qty = (cart.get(p.id) || 0) + delta;
+    const prev = cart.get(p.id) || 0;
+    const qty = prev + delta;
     if (qty <= 0) cart.delete(p.id);
     else cart.set(p.id, Math.min(MAX_QTY, qty));
     saveCart();
+    const diff = (cart.get(p.id) || 0) - prev;
+    if (diff > 0) {
+      track('add_to_cart', {
+        currency: gaCurrency(),
+        value: p.price != null ? Number(p.price) * diff : 0,
+        items: [gaItem(p, diff)],
+      });
+    } else if (diff < 0) {
+      const removed = Math.abs(diff);
+      track('remove_from_cart', {
+        currency: gaCurrency(),
+        value: p.price != null ? Number(p.price) * removed : 0,
+        items: [gaItem(p, removed)],
+      });
+    }
     if (delta > 0) {
       toast(`تمت إضافة «${p.name}» إلى السلة`);
       $$(`[data-add="${p.id}"].add`).forEach((btn) => {
@@ -882,9 +927,18 @@
   }
 
   function removeLine(id) {
-    const p = DATA.products.find((x) => x.id === Number(id));
-    cart.delete(Number(id));
+    const numId = Number(id);
+    const p = DATA.products.find((x) => x.id === numId);
+    const prev = cart.get(numId) || 0;
+    cart.delete(numId);
     saveCart();
+    if (p && prev > 0) {
+      track('remove_from_cart', {
+        currency: gaCurrency(),
+        value: p.price != null ? Number(p.price) * prev : 0,
+        items: [gaItem(p, prev)],
+      });
+    }
     if (p) toast(`أُزيل «${p.name}» من السلة`);
   }
 
@@ -981,6 +1035,15 @@
     renderCart();
     $('#cart-drawer').hidden = false;
     lockScroll();
+    const lines = cartLines();
+    if (lines.length) {
+      const total = lines.reduce((a, l) => a + (l.p.price != null ? l.p.price * l.qty : 0), 0);
+      track('view_cart', {
+        currency: gaCurrency(),
+        value: total,
+        items: lines.map(({ p, qty }) => gaItem(p, qty)),
+      });
+    }
   }
 
   function closeCart() {
@@ -1443,7 +1506,10 @@
       : location.href.split('#')[0].replace(/\/$/, '');
     const p = openProductId ? BY_ID.get(String(openProductId)) : null;
     const url = p ? `${base}${productPagePath(p)}` : location.href.split('#')[0];
-    const done = () => toast('تم نسخ رابط المنتج');
+    const done = () => {
+      toast('تم نسخ رابط المنتج');
+      track('share', { method: 'copy_link', content_type: 'product', item_id: String(p ? (p.sku || p.id) : '') });
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done, () => { if (legacyCopy(url)) done(); });
     } else if (legacyCopy(url)) {
@@ -1772,10 +1838,20 @@
     if (searchToggle) {
       searchToggle.addEventListener('click', () => setSearchOpen(!topbar.classList.contains('search-open')));
     }
+    let searchTrackDeb;
+    let lastTrackedQ = '';
     search.addEventListener('input', () => {
       syncSearchClear();
       clearTimeout(debounce);
       debounce = setTimeout(() => { state.q = search.value.trim(); render(); }, 180);
+      clearTimeout(searchTrackDeb);
+      searchTrackDeb = setTimeout(() => {
+        const q = search.value.trim();
+        if (q.length >= 2 && q !== lastTrackedQ) {
+          lastTrackedQ = q;
+          track('search', { search_term: q, source: 'catalog' });
+        }
+      }, 900);
     });
     if (searchClear) {
       searchClear.addEventListener('click', () => {
@@ -1889,6 +1965,7 @@
           const inp = $('#alt-search');
           if (inp) inp.value = altUI.query;
           if ($('#alt-clear')) $('#alt-clear').hidden = false;
+          track('search', { search_term: altUI.query, source: 'alternative_finder' });
         }
         renderAltModal();
         return;
@@ -1897,6 +1974,7 @@
       const altApply = e.target.closest('[data-alt-apply]');
       if (altApply) {
         state.alt = altApply.dataset.altApply;
+        track('search', { search_term: state.alt, source: 'alternative_finder_apply' });
         closeAltModal();
         update();
         jumpToResults();
@@ -1958,6 +2036,40 @@
         return;
       }
 
+      const waLink = e.target.closest('a[href*="wa.me/"]');
+      if (waLink) {
+        if (waLink.id === 'cart-checkout') {
+          const lines = cartLines();
+          const total = lines.reduce((a, l) => a + (l.p.price != null ? l.p.price * l.qty : 0), 0);
+          track('begin_checkout', {
+            currency: gaCurrency(),
+            value: total,
+            method: 'whatsapp',
+            items: lines.map(({ p, qty }) => gaItem(p, qty)),
+          });
+          track('whatsapp_click', { source: 'cart_checkout', value: total, item_count: cartUnits() });
+        } else if (waLink.classList.contains('modal-sub-btn') && openProductId != null) {
+          const p = BY_ID.get(String(openProductId));
+          if (p) {
+            track('begin_checkout', {
+              currency: gaCurrency(),
+              value: p.price != null ? Number(p.price) : 0,
+              method: 'whatsapp',
+              items: [gaItem(p, 1)],
+            });
+          }
+          track('whatsapp_click', { source: 'product_modal', item_name: p ? p.name : '' });
+        } else if (waLink.closest('#alt-modal')) {
+          track('whatsapp_click', { source: 'alternative_finder', search_term: altUI.query.trim() });
+        } else if (waLink.id === 'wa-chat') {
+          track('whatsapp_click', { source: 'header' });
+        } else if (waLink.id === 'footer-wa') {
+          track('whatsapp_click', { source: 'footer' });
+        } else {
+          track('whatsapp_click', { source: 'catalog' });
+        }
+      }
+
       const quick = e.target.closest('[data-quick]');
       if (quick) { openModal(quick.dataset.quick); return; }
 
@@ -1996,12 +2108,22 @@
     const altClear = $('#alt-clear');
     if (altInput) {
       let altDeb;
+      let altTrackDeb;
+      let lastAltQ = '';
       altInput.addEventListener('input', () => {
         altUI.query = altInput.value;
         altUI.selectedKey = '';
         if (altClear) altClear.hidden = !altInput.value;
         clearTimeout(altDeb);
         altDeb = setTimeout(renderAltModal, 100);
+        clearTimeout(altTrackDeb);
+        altTrackDeb = setTimeout(() => {
+          const q = altInput.value.trim();
+          if (q.length >= 2 && q !== lastAltQ) {
+            lastAltQ = q;
+            track('search', { search_term: q, source: 'alternative_finder' });
+          }
+        }, 900);
       });
     }
     if (altClear && altInput) {
