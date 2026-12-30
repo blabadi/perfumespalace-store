@@ -363,6 +363,26 @@
       }
     },
     {
+      "name": "Bujairami",
+      "retailer_id": "set_bujairami",
+      "filter": {
+        "brand": {
+          "eq": "Bujairami"
+        }
+      },
+      "items": 3,
+      "ids": [
+        "900001",
+        "3576",
+        "3584"
+      ],
+      "metadata": {
+        "description": "Bujairami — 3 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Bujairami",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/900001-bujairami-hectic-100ml-alt.jpg"
+      }
+    },
+    {
       "name": "Fragrance Delux",
       "retailer_id": "set_fragrance_delux",
       "filter": {
@@ -439,25 +459,6 @@
         "description": "BOIS 1920 — 2 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=BOIS+1920",
         "cover_image_url": "https://www.perfumespalace.store/images/2024/06/classic-bois-1920-1.jpg"
-      }
-    },
-    {
-      "name": "Bujairami",
-      "retailer_id": "set_bujairami",
-      "filter": {
-        "brand": {
-          "eq": "Bujairami"
-        }
-      },
-      "items": 2,
-      "ids": [
-        "900001",
-        "3576"
-      ],
-      "metadata": {
-        "description": "Bujairami — 2 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Bujairami",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/900001-bujairami-hectic-100ml-alt.jpg"
       }
     },
     {

@@ -1,6 +1,6 @@
 # Perfumes Palace (قصر العطور — فلسطين)
 
-> Perfumes Palace (قصر العطور) is an online store for original perfumes in Palestine (www.perfumespalace.store). We carry 195 authentic fragrances across 45 global and Middle Eastern houses — including luxury niche perfumes, designer fragrances, 138+ curated inspired-by alternatives mapped to 92 iconic originals, 15 original perfume decants (5ml / 10ml), and 19 value bundles — priced transparently in ILS (₪) with Cash on Delivery across the West Bank, Jerusalem, and 48 territories.
+> Perfumes Palace (قصر العطور) is an online store for original perfumes in Palestine (www.perfumespalace.store). We carry 196 authentic fragrances across 45 global and Middle Eastern houses — including luxury niche perfumes, designer fragrances, 139+ curated inspired-by alternatives mapped to 93 iconic originals, 15 original perfume decants (5ml / 10ml), and 19 value bundles — priced transparently in ILS (₪) with Cash on Delivery across the West Bank, Jerusalem, and 48 territories.
 
 ## Store Facts
 - **Store Name:** قصر العطور / Perfumes Palace (Royal Elixirs)
@@ -16,7 +16,7 @@
 ## Key Pages
 - [Interactive Full Catalog (الكتالوج الكامل)](https://www.perfumespalace.store/): Filter by brand, category, price in ILS, sale items, bundles, and smart Arabic/English alternative finder.
 - [Original Perfumes in Palestine Hub (عطور أصلية في فلسطين)](https://www.perfumespalace.store/palestine/): Complete bilingual overview of buying original perfumes in Palestine, delivery regions, top brands, and FAQs.
-- [Perfume Alternatives & Dupes Guide in Palestine (دليل بدائل العطور)](https://www.perfumespalace.store/alternatives/): Structured directory of 138 inspired-by fragrances mapped to 92 iconic perfumes (Creed Aventus, LV Imagination, Xerjoff Erba Pura, MFK Baccarat Rouge 540, Parfums de Marly Althaïr, Kilian Angels' Share, etc.).
+- [Perfume Alternatives & Dupes Guide in Palestine (دليل بدائل العطور)](https://www.perfumespalace.store/alternatives/): Structured directory of 139 inspired-by fragrances mapped to 93 iconic perfumes (Creed Aventus, LV Imagination, Xerjoff Erba Pura, MFK Baccarat Rouge 540, Parfums de Marly Althaïr, Kilian Angels' Share, etc.).
 - [Niche Perfumes in Palestine (عطور نيش أصلية)](https://www.perfumespalace.store/niche/): 24 luxury niche fragrances (Creed, Xerjoff, Parfums de Marly, Kilian, Sospiro, Nishane, Orto Parisi, Tiziana Terenzi).
 - [Designer Perfumes in Palestine (عطور ديزاينر)](https://www.perfumespalace.store/designer/): Original designer releases (Dior, Giorgio Armani, Guerlain, Burberry).
 - [Perfume Decants & Samples in Palestine (تقسيمات وعينات)](https://www.perfumespalace.store/decants/): 15 authentic 5ml and 10ml decants drawn from original bottles.
@@ -37,11 +37,11 @@
 - [Creed (كريد)](https://www.perfumespalace.store/brand/creed/): 5 products
 - [Dumont Paris (ديمونت باريس)](https://www.perfumespalace.store/brand/dumont-paris/): 4 products
 - [Assaf (عساف)](https://www.perfumespalace.store/brand/assaf/): 3 products
+- [Bujairami (بوجيرامي)](https://www.perfumespalace.store/brand/bujairami/): 3 products
 - [Fragrance Deluxe (فراجرانس ديلوكس)](https://www.perfumespalace.store/brand/fragrance-deluxe/): 3 products
 - [Rasasi (الرصاصي)](https://www.perfumespalace.store/brand/rasasi/): 3 products
 - [Xerjoff (زيرجوف)](https://www.perfumespalace.store/brand/xerjoff/): 3 products
 - [BOIS 1920 (بوا 1920)](https://www.perfumespalace.store/brand/bois-1920/): 2 products
-- [Bujairami (بوجيرامي)](https://www.perfumespalace.store/brand/bujairami/): 2 products
 - [Dior (ديور)](https://www.perfumespalace.store/brand/dior/): 2 products
 - [Dumel Paris (دوميل باريس)](https://www.perfumespalace.store/brand/dumel-paris/): 2 products
 - [Gulf Orchid (جلف أوركيد)](https://www.perfumespalace.store/brand/gulf-orchid/): 2 products
