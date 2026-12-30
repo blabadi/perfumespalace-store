@@ -65,7 +65,7 @@
           "eq": "حزمة"
         }
       },
-      "items": 19,
+      "items": 20,
       "ids": [
         "900005",
         "900006",
@@ -85,12 +85,43 @@
         "900020",
         "900021",
         "900022",
-        "900023"
+        "900023",
+        "900024"
       ],
       "metadata": {
-        "description": "حزمة — 19 منتج",
+        "description": "حزمة — 20 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=%D8%AD%D8%B2%D9%85%D8%A9",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3511-af-alt-2.jpg"
+      }
+    },
+    {
+      "name": "Fragrance world",
+      "retailer_id": "set_fragrance_world",
+      "filter": {
+        "brand": {
+          "eq": "Fragrance world"
+        }
+      },
+      "items": 13,
+      "ids": [
+        "3513",
+        "3199",
+        "3164",
+        "3012",
+        "3011",
+        "3010",
+        "2764",
+        "2573",
+        "2571",
+        "2570",
+        "2568",
+        "2563",
+        "3583"
+      ],
+      "metadata": {
+        "description": "Fragrance world — 13 منتج",
+        "external_url": "https://www.perfumespalace.store/#brand=Fragrance+world",
+        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3513-colosseum-alt.jpg"
       }
     },
     {
@@ -120,35 +151,6 @@
         "description": "Afnan — 12 منتج",
         "external_url": "https://www.perfumespalace.store/#brand=Afnan",
         "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3573-9pm-night-out-tester.jpg"
-      }
-    },
-    {
-      "name": "Fragrance world",
-      "retailer_id": "set_fragrance_world",
-      "filter": {
-        "brand": {
-          "eq": "Fragrance world"
-        }
-      },
-      "items": 12,
-      "ids": [
-        "3513",
-        "3199",
-        "3164",
-        "3012",
-        "3011",
-        "3010",
-        "2764",
-        "2573",
-        "2571",
-        "2568",
-        "2563",
-        "3583"
-      ],
-      "metadata": {
-        "description": "Fragrance world — 12 منتج",
-        "external_url": "https://www.perfumespalace.store/#brand=Fragrance+world",
-        "cover_image_url": "https://www.perfumespalace.store/images/2026/11/3513-colosseum-alt.jpg"
       }
     },
     {

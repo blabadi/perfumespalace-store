@@ -73,13 +73,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.perfumespalace.store/brand/afnan/</loc>
+    <loc>https://www.perfumespalace.store/brand/fragrance-world/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.perfumespalace.store/brand/fragrance-world/</loc>
+    <loc>https://www.perfumespalace.store/brand/afnan/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1183,6 +1183,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.perfumespalace.store/p/liquid-brun-2570/</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.perfumespalace.store/p/music-fest-2568/</loc>
     <lastmod>2025-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1508,6 +1514,12 @@
   </url>
   <url>
     <loc>https://www.perfumespalace.store/p/bujairami-vibration-100ml-100-3584/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.perfumespalace.store/p/bundle-900024/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

@@ -23,8 +23,8 @@
       "name": "Bujairami Hectic 100ml بوجيرامي هيكتيك 100 مل",
       "brand": "Bujairami",
       "category": "للجنسين",
-      "price": 150.0,
-      "compare_at_price": 190.0,
+      "price": 160.0,
+      "compare_at_price": 200.0,
       "rating": 0.0,
       "reviews": 0,
       "stock": null,
@@ -4048,8 +4048,7 @@
       "description": "بديل الثير من ديمارلي مشابه ل : Parfums de Marly Althair",
       "categories": [
         "رجالي"
-      ],
-      "visible": false
+      ]
     },
     {
       "id": 2568,
@@ -5295,8 +5294,8 @@
       "name": "Bujairami Too Damn Good 100ml بوجيرامي تو دام جود 100 مل",
       "brand": "Bujairami",
       "category": "للجنسين",
-      "price": 150.0,
-      "compare_at_price": 190.0,
+      "price": 160.0,
+      "compare_at_price": 200.0,
       "rating": 0.0,
       "reviews": 0,
       "stock": null,
@@ -5592,6 +5591,29 @@
       "description": "عطر Bujairami Vibration — إكسترايت دو بارفام 100 مل للجنسين، بديل مقارب لـ Sospiro Vibrato بنفحات الجريب فروت والبرغموت والياسمين والماغنوليا، مع قلب حيوي من الزنجبيل والنوتات العشبية البودرية وقاعدة ناعمة من المسك وخشب الأرز والعنبر والباتشولي وجذور السوسن. مشابه لـ: Sospiro Vibrato",
       "categories": [
         "للجنسين"
+      ]
+    },
+    {
+      "id": 900024,
+      "name": "مجموعة بوجيرامي",
+      "brand": "حزمة",
+      "price": 399.0,
+      "compare_at_price": 450.0,
+      "rating": 0.0,
+      "reviews": 0,
+      "stock": null,
+      "added": "2026-12-30",
+      "images": [
+        "images/2026/11/900001-bujairami-hectic-100ml-alt.jpg",
+        "images/2026/12/3576-bujairami-too-damn-good.jpg",
+        "images/2026/12/3584-bujairami-vibration.jpg"
+      ],
+      "description": "حزمة تضم 3 منتجات أصلية بسعر واحد",
+      "attributes": {},
+      "bundle": [
+        "900001",
+        "3576",
+        "3584"
       ]
     }
   ]
